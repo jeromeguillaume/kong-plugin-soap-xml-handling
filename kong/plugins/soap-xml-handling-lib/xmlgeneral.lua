@@ -8,6 +8,8 @@ local libxslt           = require("kong.plugins.soap-xml-handling-lib.libxslt")
 local libsaxon4kong     = require("kong.plugins.soap-xml-handling-lib.libsaxon4kong")
 local utils             = require "kong.tools.utils"
 
+local http          = require("socket.http")
+
 local loaded, xml2 = pcall(ffi.load, "xml2")
 local loaded, xslt = pcall(ffi.load, "xslt")
 
@@ -1622,6 +1624,24 @@ function xmlgeneral.loadXMLwithRecursiveImport(xmlOperation, importsAlreadyProce
   return parent_xml_doc, errMessage, importsAlreadyProcessed, depthImportsProcessed
 end
 
+function xmlgeneral.blockingRequest()  
+  local duration = kong.request.get_header("X-Blocking")
+  local math = require("math")
+  if duration then
+    local total = math.ceil(tonumber(duration)/10)
+    for j = 1, total do
+      local url = "http://httpbin.apim.eu/delay/"..10
+      local response_body, response_code, response_headers
+      http.TIMEOUT = 120
+
+      kong.log.notice("**jerome: before blocking request (", j, "/", total, ") with duration: ", duration, "s")
+      response_body, response_code, response_headers = http.request(url)
+      kong.log.notice("**jerome: after blocking request (", j, "/", total, ") with duration: ", duration, "s")
+    end
+    
+  end
+end
+
 -------------------------------
 -- Validate an XML with a WSDL
 -------------------------------
@@ -1629,7 +1649,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
   local xml_doc             = nil
   local xmlToValidate_doc   = nil
   local errMessage          = nil
-  local firstErrMessage     = nil
+  local firstErrMsgEntity   = nil
   local firstCall           = false
   local xsdSchema           = nil
   local xmlNsXsdPrefix      = nil
@@ -1643,6 +1663,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
   local index               = 0
   local schemaLocations     = nil
   local soapFaultCode       = xmlgeneral.soapFaultCodeServer
+  local firstSoapFaultCode  = xmlgeneral.soapFaultCodeServer
   local cacheTTL            = pluginConf.ExternalEntityLoader_CacheTTL
   local filePathPrefix      = pluginConf.filePathPrefix
   local verbose             = pluginConf.VerboseRequest or pluginConf.VerboseResponse
@@ -1705,30 +1726,15 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
   end
   cacheWSDL = ptrsCacheTable.WSDLs[child]
   
-  local cacheOk = true
   -- If there is no XSD definitions it means that the WSDL is not compiled yet
   if not next(cacheWSDL.XSDs) then
     kong.log.debug ("WSDL Validation, 'configure' phase has been triggered or caching TTL (", (cacheTTL or 'nil')," s) is reached, so re-compile the WSDL")
-  else
-    -- Check that all XSD pointers are correctly compiled in the cache
-    for k, cacheXSD in pairs (cacheWSDL.XSDs) do
-      if cacheXSD and (not cacheXSD.xmlSchemaParserCtxtPtr or not cacheXSD.xmlSchemaPtr or not cacheXSD.xmlSchemaValidCtxtPtr) then
-        kong.log.debug ("WSDL Validation, caching: Not all XSDs are correctly compiled, so re-compile the WSDL")
-        cacheOk = false
-        break
-      end
-    end
-  end
-
-  -- If the XSDs attached to the WSDL are not correctly compiled
-  if not cacheOk then
-    ptrsCacheTable.WSDLs[child] = {}
-    cacheWSDL = ptrsCacheTable.WSDLs[child]
-    cacheWSDL.XSDs = {}      
   end
   
-  -- If the XML Tree document of WSDL is not in the cache
-  if cacheWSDL.xmlWsdlPtr == nil or cacheWSDL.xmlWsdlPtr == ffi.NULL then
+  -- If the XML Tree document of WSDL is not in the cache and
+  -- If there is no Error from Cache
+  if (cacheWSDL.xmlWsdlPtr == nil or cacheWSDL.xmlWsdlPtr == ffi.NULL) and 
+      not cacheWSDL.xmlWsdlErrMsg then
     
     firstCall = true
     kong.log.debug ("WSDL Validation, caching: Compile the WSDL and Put it in the cache")
@@ -1740,7 +1746,8 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
       -- Recursively import all WSDL definitions referenced by <wsdl:import>
       if recursiveWsdlImport then
         xml_doc, errMessage = xmlgeneral.loadXMLwithRecursiveImport(xmlgeneral.WSDL, nil, 0, filePathPrefix, WSDL, nil, verbose)
-        cacheWSDL.xmlWsdlPtr = xml_doc
+        cacheWSDL.xmlWsdlPtr    = xml_doc
+        cacheWSDL.xmlWsdlErrMsg = errMessage
         if not errMessage then
           kong.log.debug("WSDL Validation, the WSDL has successfully imported WSDL dependencies and is parsed and compiled in memory")
         else
@@ -1752,7 +1759,8 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
       -- Parse an XML in-memory document of the WSDL and build a tree
       local default_parse_options = bit.bor(ffi.C.XML_PARSE_NOERROR, ffi.C.XML_PARSE_NOWARNING, ffi.C.XML_PARSE_NOBLANKS)
       xml_doc, errMessage = libxml2ex.xmlReadMemory(WSDL, true, filePathPrefix, nil, nil, default_parse_options, verbose, false)
-      cacheWSDL.xmlWsdlPtr = xml_doc
+      cacheWSDL.xmlWsdlPtr    = xml_doc
+      cacheWSDL.xmlWsdlErrMsg = errMessage
       if not errMessage then
         kong.log.debug("WSDL Validation, the WSDL is successfully parsed and compiled in memory")      
       else
@@ -1760,17 +1768,19 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
       end
     end
     
+    if errMessage then
+      errMessage = xmlgeneral.invalidWSDL_XSD .. ". " .. errMessage      
+    end
+    
   -- Get from cache the XML Tree document of WSDL
   else
     kong.log.debug ("WSDL Validation, caching: Get the compiled WSDL from cache")
     xml_doc    = cacheWSDL.xmlWsdlPtr
+    errMessage = cacheWSDL.xmlWsdlErrMsg
   end
   
   -- Unable to parse and compile the WSDL in memory
   if errMessage then
-    -- Force the cache to nil. So for the next call there will have a new compilation/caching try
-    cacheWSDL.xmlWsdlPtr = nil
-    errMessage = xmlgeneral.invalidWSDL_XSD .. ". " .. errMessage      
     soapFaultCode = xmlgeneral.soapFaultCodeServer
     kong.log.err (errMessage)
     return xmlToValidate_doc, errMessage, soapFaultCode
@@ -1818,11 +1828,10 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
       end
       -- If we don't find <wsdl:types>
       if not typesNodeFound then
-        -- Force the cache to nil. So for the next call there will have a new compilation/caching try
-        cacheWSDL.xmlWsdlPtr = nil
         errMessage = xmlgeneral.invalidWSDL_XSD .. ". " .. "Unable to find the 'wsdl:types'"        
         soapFaultCode = xmlgeneral.soapFaultCodeServer
-        kong.log.err (errMessage)
+        kong.log.err(errMessage)
+        cacheWSDL.xmlWsdlErrMsg = errMessage
         return xmlToValidate_doc, errMessage, soapFaultCode
       end
     else
@@ -1864,7 +1873,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
     end
 
     -- Retrieve all '<xs:schema>' Nodes
-    -- Get all XSDs and compile/parse them for caching (done only once except if there is error or TTL cache expired)
+    -- Get all XSDs and compile/parse them for caching (done only once but re-executed when TTL cache expired)
     while currentNode ~= ffi.NULL do
       
       if tonumber(currentNode.type) == ffi.C.XML_ELEMENT_NODE and 
@@ -1883,57 +1892,64 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
          
           -- Validate the XML with the <xs:schema>'
           xmlToValidate_doc, errMessage, XMLXSDMatching, soapFaultCode = xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, child, index, XMLptrToValidate, XMLtoValidate, xsdSchema, nil)
-                  
-          -- If there is an Error and the First Message is not caught yet
-          if errMessage and not firstErrMessage then
-            local j, _ = string.find(errMessage, "failed.to.load.external.entity")            
-            local k, _ = string.find(errMessage, "Failed.to.parse.the.XML.resource")
-            local l, _ = string.find(errMessage, "Failed.to.locate.a.schema.at.location")            
-            -- If there is an error related to a failure to 'load external entity'
-            if j or k or l then
-              firstErrMessage = errMessage
-            end
-          end
-         
-        end
+
+        end        
       end
       -- Go to the next '<xs:schema>' Node
       currentNode = ffi.cast("xmlNode *", currentNode.next)
     end
   end
   
-  -- If not all XSDs were not successfully compiled for the cache
-  if firstErrMessage then 
-    kong.log.debug("XMLValidateWithWSDL: not all XSDs were successfully compiled for the cache") 
-    errMessage = firstErrMessage
-    soapFaultCode = xmlgeneral.soapFaultCodeServer
-  else
-    kong.log.debug("XMLValidateWithWSDL: validate the XML with the compiled WSDL/XSDs in the cache") 
-    validSchemaFound = false
+  -- If not all XSDs were not successfully compiled for the cache  
+  kong.log.debug("XMLValidateWithWSDL: validate the XML with the compiled WSDL/XSDs in the cache") 
+  validSchemaFound = false
 
-    -- Find the right XSD (in the WSDL) for validating the XML
-    for index,value in pairs(cacheWSDL.XSDs) do
-      
-      kong.log.debug ("Validation for schema #", index)
-      
-      xmlToValidate_doc, errMessage, XMLXSDMatching, soapFaultCode = xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, child, index, XMLptrToValidate, XMLtoValidate, xsdSchema, nil)
-      
-      local msgDebug = errMessage or "Ok"
-      kong.log.debug ("Validation for schema #", index, " RC_Message: '", msgDebug, "'")
-
-      -- If there is a Match between the Operation Name (of XML) and the XSD
-      --   or
-      -- If there is no Error
-      if XMLXSDMatching or not errMessage then
-        kong.log.debug ("Found the right XSD Schema validating the SOAP/XML")
-        validSchemaFound = true
-        break
-      end      
+  -- Find the right XSD (in the WSDL) for validating the XML
+  for index,value in pairs(cacheWSDL.XSDs) do
+    
+    kong.log.debug ("Validation for schema #", index)
+    
+    xmlToValidate_doc, errMessage, XMLXSDMatching, soapFaultCode = xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, child, index, XMLptrToValidate, XMLtoValidate, xsdSchema, nil)
+    
+    -- Get the XML document to validate only if the pointer is valid
+    -- and avoid the creation of new XML document pointer for each XSD
+    if not XMLptrToValidate and xmlToValidate_doc then
+      XMLptrToValidate = xmlToValidate_doc
     end
+
+    local msgDebug = errMessage or "Ok"
+    kong.log.debug ("Validation for schema #", index, " RC_Message: '", msgDebug, "'")
+
+    if errMessage and not firstErrMsgEntity then
+      local j, _ = string.find(errMessage, "failed.to.load.external.entity")            
+      local k, _ = string.find(errMessage, "Failed.to.parse.the.XML.resource")
+      local l, _ = string.find(errMessage, "Failed.to.locate.a.schema.at.location")            
+      -- If there is an error related to a failure to 'load external entity'
+      if j or k or l then
+        firstErrMsgEntity = errMessage
+        firstSoapFaultCode = soapFaultCode
+        kong.log.debug("First error related to external entity: ", firstErrMsgEntity, " SoapFaultCode: ", firstSoapFaultCode)        
+      end
+    end          
+
+    -- If there is a Match between the Operation Name (of XML) and the XSD
+    --   or
+    -- If there is no Error
+    if XMLXSDMatching or not errMessage then
+      kong.log.debug ("Found the right XSD Schema validating the SOAP/XML")
+      validSchemaFound = true
+      break
+    end
+    
   end
   
-  -- If there is no Error and we didn't retrieve a valid Schema for the XML
-  if not errMessage and not validSchemaFound then
+  -- If there was a first error message related to External Entity loading and we didn't retrieve a valid Schema for the XML
+  -- Use it as the error message
+  if firstErrMsgEntity and not validSchemaFound then
+    errMessage = firstErrMsgEntity
+    soapFaultCode = firstSoapFaultCode
+  -- Else If there is no Error and we didn't retrieve a valid Schema for the XML
+  elseif not errMessage and not validSchemaFound then
     errMessage = "Unable to find a suitable Schema to validate the SOAP/XML"
   end
 
@@ -2004,7 +2020,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
     kong.log.debug("XSD validation, the XML to validate is already parsed in memory")
     xmlToValidate_doc = XMLptrToValidate
   end
-
+  
   -- If there is an error on 'xmlReadMemory' call
   if errMessage then
     errMessage = xmlgeneral.invalidXML .. ". " .. errMessage
@@ -2039,17 +2055,17 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
       end
       
       if child == xmlgeneral.schemaTypeSOAP1_1 then
-          -- if no XSD schema is provided for SOAP 1.1
-          if XSDSchema == nil or XSDSchema == xmlgeneral.commentForEmptyXSD then
-            errMessage = xmlgeneral.invalidXSD .. ". Unable to find schema for SOAP 1.1"
-            soapFaultCode = xmlgeneral.soapFaultCodeServer
-          -- Else If it's the Request Plugin and
-          --      If there is a mismatch between SOAP version of Content-Type and XML
-          elseif pluginType == xmlgeneral.RequestTypePlugin and  
-                  kong.ctx.shared.contentType.request == xmlgeneral.schemaTypeSOAP1_2 then
-            kong.ctx.shared.contentType.request = xmlgeneral.schemaTypeSOAP1_1
-            kong.log.debug("XSD Validation, Changed the default Content-Type from SOAP 1.2 to SOAP 1.1 (in the event the plugins sends an error)")
-          end
+        -- if no XSD schema is provided for SOAP 1.1
+        if XSDSchema == nil or XSDSchema == xmlgeneral.commentForEmptyXSD then
+          errMessage = xmlgeneral.invalidXSD .. ". Unable to find schema for SOAP 1.1"
+          soapFaultCode = xmlgeneral.soapFaultCodeServer
+        -- Else If it's the Request Plugin and
+        --      If there is a mismatch between SOAP version of Content-Type and XML
+        elseif pluginType == xmlgeneral.RequestTypePlugin and  
+                kong.ctx.shared.contentType.request == xmlgeneral.schemaTypeSOAP1_2 then
+          kong.ctx.shared.contentType.request = xmlgeneral.schemaTypeSOAP1_1
+          kong.log.debug("XSD Validation, Changed the default Content-Type from SOAP 1.2 to SOAP 1.1 (in the event the plugins sends an error)")
+        end
       
       elseif child == xmlgeneral.schemaTypeSOAP1_2 then
         -- if no XSD schema is provided for SOAP 1.2
@@ -2081,7 +2097,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
   end
   
   if not errMessage then
-  -- Get the Pointers table from Cache
+    -- Get the Pointers table from Cache
     local ptrsCacheTable, err = kong.cache:get(xmlgeneral.xmlSoapPtrCache..pluginId, { ttl = cacheTTL }, xmlgeneral.initPointersCacheTable, pluginType)
     if err then
       return xmlToValidate_doc, xmlgeneral.errorGettingPtrsCacheTable .. err, false, xmlgeneral.soapFaultCodeServer
@@ -2095,14 +2111,6 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
     elseif not ptrsCacheTable.WSDLs[child].XSDs[indexXSD] then
       ptrsCacheTable.WSDLs[child].XSDs[indexXSD] = {}
       kong.log.debug ("XSD Validation, 'configure' phase has been triggered or caching TTL (", (cacheTTL or 'nil'), " s) is reached, so re-compile the XSD")
-    else
-      -- Get XSD pointers from the cache table
-      cacheXSD = ptrsCacheTable.WSDLs[child].XSDs[indexXSD]
-      -- If all pointers aren't in the cache table
-      if not cacheXSD.xmlSchemaParserCtxtPtr or not cacheXSD.xmlSchemaPtr or not cacheXSD.xmlSchemaValidCtxtPtr then
-        kong.log.debug("XSD Validation, caching: All the pointers need to be recreated for consistency")
-        ptrsCacheTable.WSDLs[child].XSDs[indexXSD] = {}      
-      end
     end
     
     cacheXSD = ptrsCacheTable.WSDLs[child].XSDs[indexXSD]
@@ -2110,26 +2118,30 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
   end
   
   if not errMessage then
-    -- If the Parser Context is not in the cache 
-    if not cacheXSD.xmlSchemaParserCtxtPtr then      
+    -- If the Parser Context is not in the cache and If there is no Error from Cache
+    if not cacheXSD.xmlSchemaParserCtxtPtr and not cacheXSD.xmlSchemaParserCtxtErrMsg then
       kong.log.debug("XSD Validation, caching: Compile the XSD and Put it in the cache")       
       
       -- Create the Parser Context
       xsd_context, errMessage = libxml2ex.xmlSchemaNewMemParserCtxt(true, filePathPrefix, XSDSchema)
-      cacheXSD.xmlSchemaParserCtxtPtr = xsd_context    
+      if errMessage then
+        errMessage = xmlgeneral.invalidXSD .. ". " .. errMessage
+      end
+      cacheXSD.xmlSchemaParserCtxtPtr    = xsd_context
+      cacheXSD.xmlSchemaParserCtxtErrMsg = errMessage
 
     -- Get the Parser Context from cache
     else
       kong.log.debug ("XSD Validation, caching: Get the compiled XSD from cache")
       xsd_context = cacheXSD.xmlSchemaParserCtxtPtr
+      errMessage  = cacheXSD.xmlSchemaParserCtxtErrMsg      
     end
 
     if not errMessage then
-      -- If the Schema Parser is not in the cache
-      if not cacheXSD.xmlSchemaPtr then
+      -- If the Schema Parser is not in the cache and If there is no Error from Cache
+      if not cacheXSD.xmlSchemaPtr and not cacheXSD.xmlSchemaErrMsg then
         -- Parse XSD schema
         xsd_schema_doc, errMessage = libxml2ex.xmlSchemaParse(xsd_context, verbose)
-        cacheXSD.xmlSchemaPtr = xsd_schema_doc                
         if errMessage then
           -- If it's the Request Plugin
           if pluginType == xmlgeneral.RequestTypePlugin then
@@ -2138,23 +2150,47 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
           end
           errMessage = xmlgeneral.invalidXSD .. ". " .. errMessage
         end
- 
+        cacheXSD.xmlSchemaPtr    = xsd_schema_doc
+        cacheXSD.xmlSchemaErrMsg = errMessage
       -- Get the Schema Parser from cache
       else
-        xsd_schema_doc = cacheXSD.xmlSchemaPtr
+        xsd_schema_doc  = cacheXSD.xmlSchemaPtr
+        errMessage      = cacheXSD.xmlSchemaErrMsg
       end
-    end  
+    end
+
+    if errMessage then
+      -- If it's the Request Plugin
+      if pluginType == xmlgeneral.RequestTypePlugin then
+        -- The error is related to the 'Server'
+        soapFaultCode = xmlgeneral.soapFaultCodeServer
+      end
+    end
+    
   end
   
   if not errMessage then
-    -- If the Validation Context pointer is not in the cache
-    if not cacheXSD.xmlSchemaValidCtxtPtr then
+    -- If the Validation Context pointer is not in the cache and If there is no Error from Cache
+    if not cacheXSD.xmlSchemaValidCtxtPtr and not cacheXSD.xmlSchemaValidCtxtErrMsg then
       -- Create Validation context of XSD Schema
       validation_context, errMessage = libxml2ex.xmlSchemaNewValidCtxt(xsd_schema_doc)
-      cacheXSD.xmlSchemaValidCtxtPtr = validation_context
+      if errMessage then
+        errMessage = xmlgeneral.invalidXSD .. ". " .. errMessage
+      end
+      cacheXSD.xmlSchemaValidCtxtPtr    = validation_context
+      cacheXSD.xmlSchemaValidCtxtErrMsg = errMessage
     else
-      validation_context = cacheXSD.xmlSchemaValidCtxtPtr
+      validation_context  = cacheXSD.xmlSchemaValidCtxtPtr
+      errMessage          = cacheXSD.xmlSchemaValidCtxtErrMsg
     end
+    if errMessage then
+      -- If it's the Request Plugin
+      if pluginType == xmlgeneral.RequestTypePlugin then
+        -- The error is related to the 'Server'
+        soapFaultCode = xmlgeneral.soapFaultCodeServer
+      end
+    end
+
   end
 
   if not errMessage then
@@ -2217,7 +2253,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
     else
       -- Check validity of XML with its XSD schema
       is_valid, errMessage = libxml2ex.xmlSchemaValidateDoc (validation_context, xmlToValidate_doc, verbose)              
-    end    
+    end  
   end
   
   if not errMessage and is_valid == 0 then
@@ -2226,9 +2262,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
     -- If 'is_valid' returns a 'No matching global declaration available for the validation root' => returns false (wrong schema)
     -- Else => returns true that indicates that the right schema has been found
     if  is_valid == xmlgeneral.libxmlNoMatchGlobalDecl then
-      XMLXSDMatching = false 
-    else 
-      XMLXSDMatching = true
+      XMLXSDMatching = false
     end
     kong.log.debug ("XSD validation of ", schemaType, " RC: ", is_valid,
                     " matching of XML and XSD: ", tostring (XMLXSDMatching), ", schema: Ko, ", errMessage, ", END")

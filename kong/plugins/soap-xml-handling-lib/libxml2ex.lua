@@ -10,8 +10,6 @@ local lrucache      = require("resty.lrucache")
 local libxml2       = require("xmlua.libxml2")
 local resty_sha256  = require("resty.sha256")
 local resty_str     = require("resty.string")
-local http          = require("socket.http")
-local https         = require("ssl.https")
 local ffi           = require("ffi")
 
 -- load xml2 library
