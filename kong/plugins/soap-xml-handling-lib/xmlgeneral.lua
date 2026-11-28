@@ -1675,7 +1675,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
   
   -- If we have a WDSL file, we retrieve the '<wsdl:types>' Node AND the '<xs:schema>' child nodes 
   --   OR
-  -- In we have a raw XSD schema '<xs:schema>'
+  -- If we have a raw XSD schema '<xs:schema>'
   --   THEN
   -- We do a loop for validating the 'XMLtoValidate' XML with each '<xs:schema>' until one works
   --
@@ -1725,19 +1725,14 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
     return xmlToValidate_doc, xmlgeneral.invalidPtrsCacheTable, xmlgeneral.soapFaultCodeServer
   end
   cacheWSDL = ptrsCacheTable.WSDLs[child]
-  
-  -- If there is no XSD definitions it means that the WSDL is not compiled yet
-  if not next(cacheWSDL.XSDs) then
-    kong.log.debug ("WSDL Validation, 'configure' phase has been triggered or caching TTL (", (cacheTTL or 'nil')," s) is reached, so re-compile the WSDL")
-  end
-  
+    
   -- If the XML Tree document of WSDL is not in the cache and
   -- If there is no Error from Cache
   if (cacheWSDL.xmlWsdlPtr == nil or cacheWSDL.xmlWsdlPtr == ffi.NULL) and 
       not cacheWSDL.xmlWsdlErrMsg then
     
+    kong.log.debug ("WSDL Validation, 'configure' phase has been triggered or caching TTL (", (cacheTTL or 'nil')," s) is reached, so re-compile the WSDL")
     firstCall = true
-    kong.log.debug ("WSDL Validation, caching: Compile the WSDL and Put it in the cache")
     -- If 'recursiveWsdlImport' or 'recursiveXsdImport' is enabled,
     -- we recursively import all WSDL or XSD definitions referenced by <import> and 
     -- then parse and compile in memory the main XML definition with all its dependencies
@@ -2120,7 +2115,6 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
   if not errMessage then
     -- If the Parser Context is not in the cache and If there is no Error from Cache
     if not cacheXSD.xmlSchemaParserCtxtPtr and not cacheXSD.xmlSchemaParserCtxtErrMsg then
-      kong.log.debug("XSD Validation, caching: Compile the XSD and Put it in the cache")       
       
       -- Create the Parser Context
       xsd_context, errMessage = libxml2ex.xmlSchemaNewMemParserCtxt(true, filePathPrefix, XSDSchema)

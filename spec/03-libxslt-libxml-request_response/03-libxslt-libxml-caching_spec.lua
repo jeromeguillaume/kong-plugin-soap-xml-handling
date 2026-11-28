@@ -141,7 +141,6 @@ for _, strategy in helpers.all_strategies() do
             xsltTransformAfter = response_common.calculator_Request_XSLT_AFTER
           }
         }
-
         
         local calculatorWSDL_with_invalid_import_route = blue_print.routes:insert{
           service = calculator_service,
@@ -152,6 +151,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_with_invalid_import_route,
           config = {
             VerboseRequest = true,
+            ExternalEntityLoader_CacheTTL = caching_common.TTL,
             xsdApiSchema = request_common.calculatorWSDL_with_async_download_Failed,
             xsdSoapSchema = request_common.commentForEmptyXSD
           }
@@ -230,6 +230,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_wsdl11_soap_xsd_defined_instead_of_wsdl_ko,
           config = {
             VerboseRequest = true,
+            ExternalEntityLoader_CacheTTL = caching_common.TTL,
             xsdApiSchema = request_common.calculator_Request_XSD_VALIDATION,          
             SOAPAction_Header = "yes"        
           }
@@ -273,6 +274,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_xsd_soap_invalid_verbose_route,
           config = {
             VerboseRequest = true,
+            ExternalEntityLoader_CacheTTL = caching_common.TTL,
             xsdSoapSchema = request_common.calculator_Request_XSD_API_VALIDATION_invalid
           }
         }
@@ -377,14 +379,13 @@ for _, strategy in helpers.all_strategies() do
 
         -- Plugin Request: Check in the log that the XSLT / WSDL / SOAPAction definitions were compiled for the 1st time (and not found in the cache)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xslt)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_SOAPAction_doc)
         
         -- Plugin Response: Check in the log that the XSLT / WSDL definition were compiled for the 1st time (and not found in the cache)
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xslt)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl_TTL)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
       end)
 
       it("1+2+3+4+5+6+7|** Execute the same test (before TTL is exceeded): check that the definitions are still cached **", function()
@@ -451,17 +452,13 @@ for _, strategy in helpers.all_strategies() do
         -- Plugin Request: Check in the log that the XSLT / WSDL / SOAPAction definitions were recompiled due to TTL exceeded
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xslt)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl_TTL)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_SOAPAction_doc)
         
         -- Plugin Response: Check in the log that the XSLT / WSDL definition were recompiled due to TTL exceeded
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xslt)
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl_TTL)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl)
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)
         
       end)
 
@@ -489,14 +486,14 @@ for _, strategy in helpers.all_strategies() do
 
         -- Plugin Request: Check in the log that the XSLT / WSDL / SOAPAction definitions were compiled for the 1st time (and not found in the cache)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xslt)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl_TTL)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_SOAPAction_doc)
         
         -- Plugin Response: Check in the log that the XSLT / WSDL definition were compiled for the 1st time (and not found in the cache)
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xslt)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl_TTL)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
       end)
 
       it("1+2+3+4+5+6+7|** Execute the same test (before TTL is exceeded): check that the definitions are still cached **", function()
@@ -563,21 +560,20 @@ for _, strategy in helpers.all_strategies() do
         -- Plugin Request: Check in the log that the XSLT / WSDL / SOAPAction definitions were recompiled due to TTL exceeded
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xslt)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl_TTL)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_SOAPAction_doc)
         
         -- Plugin Response: Check in the log that the XSLT / WSDL definition were recompiled due to TTL exceeded
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xslt)
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl_TTL)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl)
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)
         
       end)
      
       it("2|WSDL Validation with Invalid Import", function()
+        -- clean the log file
+        helpers.clean_logfile()
+
         -- invoke a test request
         local r = client:post("/calculatorWSDL_with_invalid_import", {
           headers = {
@@ -594,14 +590,15 @@ for _, strategy in helpers.all_strategies() do
         assert.matches(request_common.calculator_Request_XSD_VALIDATION_Failed_shortened, body)
 	      assert.matches("<errorMessage>.*Failed to.*'http://localhost:9000/DOES_NOT_EXIST'.*</errorMessage>", body)
 
-        -- Plugin Request: Check in the log that the WSDL definitions were compiled for the 1st time (and not found in the cache)
+        -- Plugin Request: Check in the log that the WSDL / XSD definitions were compiled for the 1st time (and not found in the cache)  
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl_TTL)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
       end)
 
-      it("** Execute the same test - Invalid Import: check that the definitions are compiled again **", function()
+      it("** Execute the same test - Invalid Import: check that the definitions aren't compiled again **", function()
+        -- clean the log file
+        helpers.clean_logfile()
+
         -- invoke a test request
         local r = client:post("/calculatorWSDL_with_invalid_import", {
           headers = {
@@ -617,14 +614,17 @@ for _, strategy in helpers.all_strategies() do
         assert.matches("text/xml%;%s-charset=utf%-8", content_type)
         assert.matches(request_common.calculator_Request_XSD_VALIDATION_Failed_shortened, body)
 	      assert.matches("<errorMessage>.*Failed to.*'http://localhost:9000/DOES_NOT_EXIST'.*</errorMessage>", body)
+        
+        -- Plugin Request: Check in the log that the WSDL / XSD definitions used the cache
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.get_wsdl)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.get_xsd)        
 
-        -- Plugin Request: Check in the log that the WSDL / XSDs definitions were recompiled due to Error
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl_XSDError)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
       end)
  
       it("2+6|WSDL Validation with multiple imports included XSD no download - Add in XSD#1", function()
+        -- clean the log file
+        helpers.clean_logfile()
+
         -- invoke a test request
         local r = client:post("/calculatorWSDL_with_multiple_imports_include_XSD_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
           headers = {
@@ -640,10 +640,10 @@ for _, strategy in helpers.all_strategies() do
         assert.matches("text/xml%;%s-charset=utf%-8", content_type)
         assert.matches('<AddResult>12</AddResult>', body)
         -- Plugin Request/Response: Check in the log that the WSDL / XSDs definition were compiled for the 1st time (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl_TTL)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl_TTL)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
       end)
 
       it("2+6|** Execute more or less the same test by using Subtract in XSD#2 (before TTL is exceeded): check that the definitions are still cached **", function()
@@ -666,8 +666,8 @@ for _, strategy in helpers.all_strategies() do
         assert.matches("<SubtractResult>4</SubtractResult>", body)
         
         -- Plugin Request/Response: Check in the log that the WSDL definitions were not re-compiled
-        assert.logfile().has.no.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
-        assert.logfile().has.no.line(caching_common.pluginRes_log..caching_common.compile_wsdl)
+        assert.logfile().has.no.line(caching_common.pluginReq_log..caching_common.compile_wsdl_TTL)
+        assert.logfile().has.no.line(caching_common.pluginRes_log..caching_common.compile_wsdl_TTL)
 
         -- Plugin Request/Response: Check in the log that the WSDL / XSDs definitions used the cache
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.get_wsdl)
@@ -700,11 +700,9 @@ for _, strategy in helpers.all_strategies() do
         
         -- Plugin Request: Check in the log that the WSDL / XSDs definitions / SOAPAction were recompiled (and not found in the cache)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl_TTL)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl_TTL)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
 
       end)
       
@@ -824,8 +822,8 @@ for _, strategy in helpers.all_strategies() do
         assert.matches(soapAction_common.calculator_soap11_XSD_VALIDATION_Failed_XSD_Instead_of_WSDL, body)
 
         -- Plugin Request: Check in the log that the WSDL / XSDs / SOAPAction definitions were compiled for the 1st time (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_wsdl_TTL)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.get_SOAPAction)
       end)
 
@@ -843,7 +841,7 @@ for _, strategy in helpers.all_strategies() do
           body = soapAction_common.calculator_soap11_Add_Request,
         })
 
-        -- validate that the request succeeded: response status 500, Content-Type and right match
+        -- validate that the request failed: response status 500, Content-Type and right match
         local body = assert.response(r).has.status(500)
         local content_type = assert.response(r).has.header("Content-Type")
         assert.matches("text/xml%;%s-charset=utf%-8", content_type)
@@ -877,8 +875,8 @@ for _, strategy in helpers.all_strategies() do
         assert.matches('<AddResult>12</AddResult>', body)
 
         -- Plugin Request/Response: Check in the log that the XSD definition was compiled for the 1st time (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
       end)
 
       it("2+6|** Execute the same test (before TTL is exceeded): check that the definitions are still cached **", function()
@@ -930,9 +928,7 @@ for _, strategy in helpers.all_strategies() do
 
         -- Plugin Request/Response: Check in the log that the XSD definition was recompiled (and not found in the cache)
         assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
         assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)
       end)
 
       it("2|XSD Validation - Invalid SOAP XSD input", function()
@@ -955,10 +951,10 @@ for _, strategy in helpers.all_strategies() do
         assert.matches(request_common.calculator_Request_XSD_SOAP_INPUT_VALIDATION_Failed_verbose, body)
 
         -- Plugin Request: Check in the log that the XSD definition was recompiled (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
       end)
       
-      it("2|** Execute the same test - Invalid SOAP XSD input: check that the definition compiled again (due to error) **", function()
+      it("2|** Execute the same test - Invalid SOAP XSD input: check that the definition/error is found in the cache **", function()
         -- clean the log file
         helpers.clean_logfile()
 
@@ -978,7 +974,7 @@ for _, strategy in helpers.all_strategies() do
         assert.matches(request_common.calculator_Request_XSD_SOAP_INPUT_VALIDATION_Failed_verbose, body)
 
         -- Plugin Request: Check in the log that the XSD definition was recompiled (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.get_xsd)
       end)
 
       it("2+6|Multiple SOAP XSD definitions (1.1 and 1.2) - SOAP 1.1 req/res - Ok", function()
@@ -997,11 +993,11 @@ for _, strategy in helpers.all_strategies() do
         -- validate that the request succeeded: response status 200, Content-Type and right match
         local body = assert.response(r).has.status(200)
         local content_type = assert.response(r).has.header("Content-Type")
-        assert.matches("text/xml%;%s-charset=utf%-8", content_type)        
-        
+        assert.matches("text/xml%;%s-charset=utf%-8", content_type) 
+
         -- Plugin Request/Response: Check in the log that the XSD definition was compiled for the 1st time (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)        
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)        
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)
       end)
 
       it("2+6|Multiple SOAP XSD definitions (1.1 and 1.2) - SOAP 1.2 req/res - Ok", function()
@@ -1023,8 +1019,8 @@ for _, strategy in helpers.all_strategies() do
         assert.matches("application/soap%+xml;%s-charset=utf%-8", content_type)
         
         -- Plugin Request/Response: Check in the log that the XSD definition was compiled for the 1st time (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)        
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)     
       end)
 
       it("2+6|** Execute the same SOAP 1.1 req/res test (before TTL is exceeded): check that the definitions are still cached **", function()
@@ -1095,8 +1091,8 @@ for _, strategy in helpers.all_strategies() do
         assert.matches("text/xml%;%s-charset=utf%-8", content_type)        
         
         -- Plugin Request/Response: Check in the log that the XSD definition was compiled for the 1st time (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)        
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)        
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)        
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)        
       end)
 
       it("2+6|** Execute the same SOAP 1.2 req/res test (after  TTL is exceeded): check that the definitions are compiled again (due to TTL exceeded) **", function()
@@ -1118,8 +1114,8 @@ for _, strategy in helpers.all_strategies() do
         assert.matches("application/soap%+xml;%s-charset=utf%-8", content_type)
         
         -- Plugin Request/Response: Check in the log that the XSD definition was compiled for the 1st time (and not found in the cache)
-        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd)
-        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd)        
+        assert.logfile().has.line(caching_common.pluginReq_log..caching_common.compile_xsd_TTL)
+        assert.logfile().has.line(caching_common.pluginRes_log..caching_common.compile_xsd_TTL)        
       end)
 
 		end)
