@@ -1657,7 +1657,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
   local wsdlNodeFound       = false
   local typesNodeFound      = false
   local validSchemaFound    = false
-  local XMLXSDMatching      = false
+  local isXMLValid          = 0
   local currentNode         = ffi.NULL
   local nodeName            = ""
   local index               = 0
@@ -1886,7 +1886,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
           errMessage = nil
          
           -- Validate the XML with the <xs:schema>'
-          xmlToValidate_doc, errMessage, XMLXSDMatching, soapFaultCode = xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, child, index, XMLptrToValidate, XMLtoValidate, xsdSchema, nil)
+          xmlToValidate_doc, errMessage, isXMLValid, soapFaultCode = xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, child, index, XMLptrToValidate, XMLtoValidate, xsdSchema, nil)
 
         end        
       end
@@ -1904,7 +1904,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
     
     kong.log.debug ("Validation for schema #", index)
     
-    xmlToValidate_doc, errMessage, XMLXSDMatching, soapFaultCode = xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, child, index, XMLptrToValidate, XMLtoValidate, xsdSchema, nil)
+    xmlToValidate_doc, errMessage, isXMLValid, soapFaultCode = xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, child, index, XMLptrToValidate, XMLtoValidate, xsdSchema, nil)
     
     -- Get the XML document to validate only if the pointer is valid
     -- and avoid the creation of new XML document pointer for each XSD
@@ -1915,32 +1915,37 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
     local msgDebug = errMessage or "Ok"
     kong.log.debug ("Validation for schema #", index, " RC_Message: '", msgDebug, "'")
 
-    if errMessage and not firstErrMsgEntity then
-      local j, _ = string.find(errMessage, "failed.to.load.external.entity")            
-      local k, _ = string.find(errMessage, "Failed.to.parse.the.XML.resource")
-      local l, _ = string.find(errMessage, "Failed.to.locate.a.schema.at.location")            
+    -- If there is an error linked with a failure to import or parse XSD definition
+    if errMessage and isXMLValid == 0 and not firstErrMsgEntity then
+      --local j, _ = string.find(errMessage, "failed.to.load.external.entity")            
+      --local k, _ = string.find(errMessage, "Failed.to.parse.the.XML.resource")
+      --local l, _ = string.find(errMessage, "Failed.to.locate.a.schema.at.location")            
       -- If there is an error related to a failure to 'load external entity'
-      if j or k or l then
         firstErrMsgEntity = errMessage
         firstSoapFaultCode = soapFaultCode
-        kong.log.debug("First error related to external entity: ", firstErrMsgEntity, " SoapFaultCode: ", firstSoapFaultCode)        
-      end
+        kong.log.debug("First error linked with a failure to import or parse XSD definition: ", firstErrMsgEntity, " SoapFaultCode: ", firstSoapFaultCode)        
+      --end
     end          
-
-    -- If there is a Match between the Operation Name (of XML) and the XSD
-    --   or
-    -- If there is no Error
-    if XMLXSDMatching or not errMessage then
-      kong.log.debug ("Found the right XSD Schema validating the SOAP/XML")
+    
+    -- If there is a match between the Operation Name of XML and XSD with schema error (in the XML sent by consumer)
+    --  OR
+    -- If there is a match between the Operation Name of XML and XSD without schema error (in the XML sent by consumer)
+    if  (isXMLValid > 0 and isXMLValid ~= xmlgeneral.libxmlNoMatchGlobalDecl) or
+        (isXMLValid == 0 and not errMessage) then
+      kong.log.debug ("Found the right XSD Schema validating the SOAP/XML. ErrorMessage: '", errMessage or "nil", "'")
       validSchemaFound = true
+      break
+    elseif isXMLValid == -1 then
+      if not errMessage then
+        errMessage = "xml library Internal Error"
+      end
       break
     end
     
   end
   
   -- If there was a first error message related to External Entity loading and we didn't retrieve a valid Schema for the XML
-  -- Use it as the error message
-  if firstErrMsgEntity and not validSchemaFound then
+  if validSchemaFound == false and firstErrMsgEntity then
     errMessage = firstErrMsgEntity
     soapFaultCode = firstSoapFaultCode
   -- Else If there is no Error and we didn't retrieve a valid Schema for the XML
@@ -1958,13 +1963,13 @@ end
 ---------------------------------------
 function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childInput, indexXSD, XMLptrToValidate, XMLtoValidate, XSDSchemaInput, XSDSchemaInput2)
   local xmlToValidate_doc   = nil
+  local statusMessage       = nil
   local errMessage          = nil
   local err                 = nil
-  local is_valid            = 0
+  local isXMLValid          = 0
   local schemaType          = ""
   local bodyNodeFound       = nil
   local currentNode         = nil
-  local XMLXSDMatching      = false
   local nodeName            = ""
   local soapFaultCode       = xmlgeneral.soapFaultCodeServer
   local cacheXSD            = nil
@@ -2068,7 +2073,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
           errMessage = xmlgeneral.invalidXSD .. ". Unable to find schema for SOAP 1.2"
           soapFaultCode = xmlgeneral.soapFaultCodeServer
         -- Else If it's the Request Plugin and
-        --      If there is a mismatch between SOP version of Content-Type and XML
+        --      If there is a mismatch between SOAP version of Content-Type and XML
         elseif pluginType == xmlgeneral.RequestTypePlugin and  
                 kong.ctx.shared.contentType.request == xmlgeneral.schemaTypeSOAP1_1 then
           kong.ctx.shared.contentType.request = xmlgeneral.schemaTypeSOAP1_2
@@ -2083,7 +2088,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
       end
       
       if errMessage then
-        is_valid = xmlgeneral.libxmlNoMatchGlobalDecl
+        isXMLValid = xmlgeneral.libxmlNoMatchGlobalDecl
       end
       
     else
@@ -2137,11 +2142,8 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
         -- Parse XSD schema
         xsd_schema_doc, errMessage = libxml2ex.xmlSchemaParse(xsd_context, verbose)
         if errMessage then
-          -- If it's the Request Plugin
-          if pluginType == xmlgeneral.RequestTypePlugin then
-            -- The error is related to the 'Server'
-            soapFaultCode = xmlgeneral.soapFaultCodeServer
-          end
+          -- The error is related to the 'Server'
+          soapFaultCode = xmlgeneral.soapFaultCodeServer
           errMessage = xmlgeneral.invalidXSD .. ". " .. errMessage
         end
         cacheXSD.xmlSchemaPtr    = xsd_schema_doc
@@ -2154,11 +2156,8 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
     end
 
     if errMessage then
-      -- If it's the Request Plugin
-      if pluginType == xmlgeneral.RequestTypePlugin then
-        -- The error is related to the 'Server'
-        soapFaultCode = xmlgeneral.soapFaultCodeServer
-      end
+      -- The error is related to the 'Server'
+      soapFaultCode = xmlgeneral.soapFaultCodeServer
     end
     
   end
@@ -2178,11 +2177,8 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
       errMessage          = cacheXSD.xmlSchemaValidCtxtErrMsg
     end
     if errMessage then
-      -- If it's the Request Plugin
-      if pluginType == xmlgeneral.RequestTypePlugin then
-        -- The error is related to the 'Server'
-        soapFaultCode = xmlgeneral.soapFaultCodeServer
-      end
+      -- The error is related to the 'Server'
+      soapFaultCode = xmlgeneral.soapFaultCodeServer
     end
 
   end
@@ -2225,7 +2221,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
       if not bodyNodeFound then
         errMessage = xmlgeneral.invalidXML .. ". Unable to find the 'soap:Body'"
         kong.log.err (errMessage)
-        return xmlToValidate_doc, errMessage, XMLXSDMatching, soapFaultCode
+        return xmlToValidate_doc, errMessage, isXMLValid, soapFaultCode
       end
 
       -- Get WebService Child Element, which is, for instance, <Add xmlns="http://tempuri.org/">
@@ -2237,7 +2233,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
           kong.log.debug ("XSD validation ", schemaType, " part: '", libxml2ex.xmlNodeDump(xmlToValidate_doc, xmlNodePtrChildWS, 1, 1), "'")
         end
         -- Check validity of One element with its XSD schema
-        is_valid, errMessage = libxml2ex.xmlSchemaValidateOneElement (validation_context, xmlNodePtrChildWS, verbose)        
+        isXMLValid, errMessage = libxml2ex.xmlSchemaValidateOneElement (validation_context, xmlNodePtrChildWS, verbose)        
       else
         errMessage = xmlgeneral.invalidXML .. ". Unable to find the Operation tag in the 'soap:Body'"
       end
@@ -2246,26 +2242,20 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
     ----------------------    
     else
       -- Check validity of XML with its XSD schema
-      is_valid, errMessage = libxml2ex.xmlSchemaValidateDoc (validation_context, xmlToValidate_doc, verbose)              
+      isXMLValid, errMessage = libxml2ex.xmlSchemaValidateDoc (validation_context, xmlToValidate_doc, verbose)              
     end  
   end
   
-  if not errMessage and is_valid == 0 then
-    kong.log.debug ("XSD validation of ", schemaType, " schema: Ok, END")
-  elseif errMessage then
-    -- If 'is_valid' returns a 'No matching global declaration available for the validation root' => returns false (wrong schema)
-    -- Else => returns true that indicates that the right schema has been found
-    if  is_valid == xmlgeneral.libxmlNoMatchGlobalDecl then
-      XMLXSDMatching = false
-    end
-    kong.log.debug ("XSD validation of ", schemaType, " RC: ", is_valid,
-                    " matching of XML and XSD: ", tostring (XMLXSDMatching), ", schema: Ko, ", errMessage, ", END")
+  -- If there is a successful matching between XML and XSD
+  if not errMessage and isXMLValid == 0 then
+    statusMessage = "Ok"
   else
-    errMessage = "Ko"
-    kong.log.debug ("XSD validation of ", schemaType, " schema: ", errMessage, ", END")
+    statusMessage = "Ko"
   end
+  kong.log.debug ("XSD validation of ", schemaType, ", schemaValidation: ", statusMessage, ", RC: ", isXMLValid,
+                  ", errMsg: '", errMessage or 'nil', "' END")
 
-  return xmlToValidate_doc, errMessage, XMLXSDMatching, soapFaultCode
+  return xmlToValidate_doc, errMessage, isXMLValid, soapFaultCode
 end
 
 --------------------------------------------------------------------------------------------------------

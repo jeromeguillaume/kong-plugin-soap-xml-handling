@@ -152,18 +152,18 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             ExternalEntityLoader_CacheTTL = caching_common.TTL,
-            xsdApiSchema = request_common.calculatorWSDL_with_async_download_Failed,
+            xsdApiSchema = request_common.calculatorWSDL_with_download_Failed,
             xsdSoapSchema = request_common.commentForEmptyXSD
           }
         }
 
-        local calculatorWSDL_with_multiple_imports_include_XSD_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok = blue_print.routes:insert{
+        local calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok = blue_print.routes:insert{
           service = calculator_service,
-          paths = { "/calculatorWSDL_with_multiple_imports_include_XSD_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok" }
+          paths = { "/calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok" }
           }
         blue_print.plugins:insert {
           name = pluginRequest,
-          route = calculatorWSDL_with_multiple_imports_include_XSD_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
+          route = calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
           config = {
             VerboseRequest = true,
             ExternalEntityLoader_CacheTTL = caching_common.TTL,
@@ -176,7 +176,7 @@ for _, strategy in helpers.all_strategies() do
         }
         blue_print.plugins:insert {
           name = pluginResponse,
-          route = calculatorWSDL_with_multiple_imports_include_XSD_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
+          route = calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
           config = {
             VerboseResponse = true,
             ExternalEntityLoader_CacheTTL = caching_common.TTL,
@@ -353,7 +353,6 @@ for _, strategy in helpers.all_strategies() do
         assert.matches('<AddResult>12</AddResult>', body)
         if client then client:close() end
       end)
-
 
       it("1+2+3+4+5+6+7|Request and Response plugins|Full SOAP/XML handling - NO Import - Ok", function()
         -- clean the log file
@@ -621,12 +620,12 @@ for _, strategy in helpers.all_strategies() do
 
       end)
  
-      it("2+6|WSDL Validation with multiple imports included XSD no download - Add in XSD#1", function()
+      it("2+6|WSDL Validation with multiple imports included XSD - Add in XSD#1", function()
         -- clean the log file
         helpers.clean_logfile()
 
         -- invoke a test request
-        local r = client:post("/calculatorWSDL_with_multiple_imports_include_XSD_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
+        local r = client:post("/calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
           headers = {
             ["Content-Type"] = "text/xml;charset=utf-8",
             ["Connection"] = "keep-alive"
@@ -651,7 +650,7 @@ for _, strategy in helpers.all_strategies() do
         helpers.clean_logfile()
         
         -- invoke a test request
-        local r = client:post("/calculatorWSDL_with_multiple_imports_include_XSD_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
+        local r = client:post("/calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
           headers = {
             ["Content-Type"] = "text/xml;charset=utf-8",
             ["Connection"] = "keep-alive"
@@ -684,7 +683,7 @@ for _, strategy in helpers.all_strategies() do
         ngx.sleep(caching_common.TTL)
 
         -- invoke a test request
-        local r = client:post("/calculatorWSDL_with_multiple_imports_include_XSD_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
+        local r = client:post("/calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
           headers = {
             ["Content-Type"] = "text/xml;charset=utf-8",
             ["Connection"] = "keep-alive"            

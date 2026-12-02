@@ -341,13 +341,13 @@ for _, strategy in helpers.all_strategies() do
           }
         }
 
-        local calculatorWSDL_API_req_invalid_content_include_xml_def_file_route = blue_print.routes:insert{
+        local calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_invalid_Subtract_in_XSD2_ok = blue_print.routes:insert{
           service = calculator_service,
-          paths = { "/calculatorWSDL_API_req_invalid_content_include_xml_def_file_ko" }
+          paths = { "/calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_invalid_Subtract_in_XSD2_ok" }
         }
         blue_print.plugins:insert {
           name = pluginRequest,
-          route = calculatorWSDL_API_req_invalid_content_include_xml_def_file_route,
+          route = calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_invalid_Subtract_in_XSD2_ok,
           -- it lacks the '<' beginning tag
           config = {
             xsltLibrary = xsltLibrary,
@@ -498,13 +498,13 @@ for _, strategy in helpers.all_strategies() do
           }
         }
 
-        local calculatorWSDL_API_req_invalid_include_filepath_xml_def_file_route = blue_print.routes:insert{
+        local calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_Subtract_in_XSD2_file_not_found_route = blue_print.routes:insert{
           service = calculator_service,
-          paths = { "/calculatorWSDL_API_req_invalid_include_filepath_def_file_ko" }
+          paths = { "/calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_Subtract_in_XSD2_file_not_found_ko" }
         }
         blue_print.plugins:insert {
           name = pluginRequest,
-          route = calculatorWSDL_API_req_invalid_include_filepath_xml_def_file_route,
+          route = calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_Subtract_in_XSD2_file_not_found_route,
           config = {
             xsltLibrary = xsltLibrary,
             VerboseRequest = true,
@@ -657,7 +657,6 @@ for _, strategy in helpers.all_strategies() do
         
 			end)
 
-
       it("2+6|SOAP 1.2 - WSDL Validation with multiple XSD http imported with include definitions - XML Definition in Files - Add in XSD#1 - Ok", function()
         -- invoke a test request
         local r = client:post("/calculatorWSDL_soap12_with_multiple_XSD_http_imported_with_include_definition_xml_def_file_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
@@ -786,13 +785,61 @@ for _, strategy in helpers.all_strategies() do
         assert.matches(request_common.calculator_Request_XSD_API_VALIDATION_INPUT_Failed_verbose, body)
       end)
 
-      it("2|WSDL - Invalid API WSDL input in include File - Ko", function()
+      it("2|WSDL - Validation #1 with multiple XSD in include File - Add in XSD#1 - Ok", function()
         -- invoke a test request
-        local r = client:post("/calculatorWSDL_API_req_invalid_content_include_xml_def_file_ko", {
+        local r = client:post("/calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_invalid_Subtract_in_XSD2_ok", {
           headers = {
             ["Content-Type"] = "text/xml;charset=utf-8",
           },
-          body = request_common.calculator_Request,
+          body = request_common.calculator_Full_Request,
+        })
+
+        -- validate that the request succeeded: response status 200, Content-Type and right match
+        local body = assert.response(r).has.status(200)
+        local content_type = assert.response(r).has.header("Content-Type")
+        assert.matches("text/xml%;%s-charset=utf%-8", content_type)
+        assert.matches('<AddResult>12</AddResult>', body)
+      end)
+
+      it("2|WSDL - Validation #1 with multiple XSD in include File - invalid Subtract in XSD#2 - Ko", function()
+        -- invoke a test request
+        local r = client:post("/calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_invalid_Subtract_in_XSD2_ok", {
+          headers = {
+            ["Content-Type"] = "text/xml;charset=utf-8",
+          },
+          body = request_common.calculator_Subtract_Full_Request,
+        })
+
+        -- validate that the request failed: response status 500, Content-Type and Error message 'WSDL/XSD validation failed'
+        local body = assert.response(r).has.status(500)
+        local content_type = assert.response(r).has.header("Content-Type")
+        assert.matches("text/xml%;%s-charset=utf%-8", content_type)
+        assert.matches("Failed to parse the XML resource 'http://localhost:9000/tempuri%.org%.req%.res%.subtract%.xsd'", body)
+      end)
+
+      it("2|WSDL - Validation #2 with multiple XSD in include File - Add in XSD#1 - Ok", function()
+        -- invoke a test request
+        local r = client:post("/calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_Subtract_in_XSD2_file_not_found_ko", {
+          headers = {
+            ["Content-Type"] = "text/xml;charset=utf-8",
+          },
+          body = request_common.calculator_Full_Request,
+        })
+
+        -- validate that the request succeeded: response status 200, Content-Type and right match
+        local body = assert.response(r).has.status(200)
+        local content_type = assert.response(r).has.header("Content-Type")
+        assert.matches("text/xml%;%s-charset=utf%-8", content_type)
+        assert.matches('<AddResult>12</AddResult>', body)
+      end)
+
+      it("2|WSDL - Validation #2 with multiple XSD in include File - Subtract in XSD#2 - Ko", function()
+        -- invoke a test request
+        local r = client:post("/calculatorWSDL_API_with_multiple_XSD_file_imported_with_Add_in_XSD1_Subtract_in_XSD2_file_not_found_ko", {
+          headers = {
+            ["Content-Type"] = "text/xml;charset=utf-8",
+          },
+          body = request_common.calculator_Subtract_Full_Request,
         })
 
         -- validate that the request failed: response status 500, Content-Type and Error message 'WSDL/XSD validation failed'
@@ -944,22 +991,6 @@ for _, strategy in helpers.all_strategies() do
         local content_type = assert.response(r).has.header("Content-Type")
         assert.matches("text/xml%;%s-charset=utf%-8", content_type)
         assert.matches("'/kong%-plugin/spec/fixtures/calculator/___DOES_NOT_EXIST___%.xml: No such file or directory'", body)
-      end)
-
-      it("2|WSDL - Invalid include API XSD File path - Ko", function()
-        -- invoke a test request
-        local r = client:post("/calculatorWSDL_API_req_invalid_include_filepath_def_file_ko", {
-          headers = {
-            ["Content-Type"] = "text/xml;charset=utf-8",
-          },
-          body = request_common.calculator_Request,
-        })
-
-        -- validate that the request failed: response status 500, Content-Type and Error message 'XSLT transformation failed'
-        local body = assert.response(r).has.status(500)
-        local content_type = assert.response(r).has.header("Content-Type")
-        assert.matches("text/xml%;%s-charset=utf%-8", content_type)
-        assert.matches("Failed to parse the XML resource 'http://localhost:9000/tempuri%.org%.req%.res%.subtract%.xsd'", body)
       end)
 
       it("3|XSLT (AFTER XSD) - Invalid File path - Ko", function()

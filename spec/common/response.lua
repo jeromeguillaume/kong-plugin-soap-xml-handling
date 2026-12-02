@@ -1050,7 +1050,7 @@ function response_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculator_wsdl_invalid_import_verbose_route,
 		config = {
 			VerboseResponse = true,
-			xsdApiSchema = request_common.calculatorWSDL_with_async_download_Failed
+			xsdApiSchema = request_common.calculatorWSDL_with_download_Failed
 		}
 	}
 

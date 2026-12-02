@@ -21,8 +21,8 @@ request_common.calculator_Full_Request= [[
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
   <soap:Body>
     <Add xmlns="http://tempuri.org/">
-      <intA>5</intA>
-			<intB>7</intB>
+      	<intA>5</intA>
+		<intB>7</intB>
     </Add>
   </soap:Body>
 </soap:Envelope>
@@ -34,11 +34,11 @@ request_common.calculator_Full_Request_with_ns_param_calc= [[
 xmlns:ns_param_calc_e="http://tempuri.org/paramCalcIntE/" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
   <soap:Body>
     <Add xmlns="http://tempuri.org/">
-				<intA>5</intA>
-			  <intB>7</intB>
-			  <ns_param_calc_c:intC>1</ns_param_calc_c:intC>
-			  <ns_param_calc_d:intD>2</ns_param_calc_d:intD>
-				<ns_param_calc_e:intE>3</ns_param_calc_e:intE>
+		<intA>5</intA>
+		<intB>7</intB>
+		<ns_param_calc_c:intC>1</ns_param_calc_c:intC>
+		<ns_param_calc_d:intD>2</ns_param_calc_d:intD>
+		<ns_param_calc_e:intE>3</ns_param_calc_e:intE>
     </Add>
   </soap:Body>
 </soap:Envelope>
@@ -50,11 +50,11 @@ request_common.calculator_Subtract_Request_with_ns_param_calc= [[
 xmlns:ns_param_calc_e="http://tempuri.org/paramCalcIntE/" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
   <soap:Body>
     <Subtract xmlns="http://tempuri.org/">
-				<intA>5</intA>
-			  <intB>1</intB>
-			  <ns_param_calc_c:intC>1</ns_param_calc_c:intC>
-			  <ns_param_calc_d:intD>2</ns_param_calc_d:intD>
-				<ns_param_calc_e:intE>3</ns_param_calc_e:intE>
+		<intA>5</intA>
+		<intB>1</intB>
+		<ns_param_calc_c:intC>1</ns_param_calc_c:intC>
+		<ns_param_calc_d:intD>2</ns_param_calc_d:intD>
+		<ns_param_calc_e:intE>3</ns_param_calc_e:intE>
     </Subtract>
   </soap:Body>
 </soap:Envelope>
@@ -458,7 +458,7 @@ request_common.calculator_Request_Response_XSD_VALIDATION = [[
   <xs:element name="AddResponse" type="tem:AddResponseType" xmlns:tem="http://tempuri.org/"/>
   <xs:complexType name="AddResponseType">
     <xs:sequence>
-      <xs:element type="xs:string" name="AddResult"/>
+      <xs:element type="xs:integer" name="AddResult"/>
     </xs:sequence>
   </xs:complexType>
 </xs:schema>]]
@@ -475,7 +475,7 @@ request_common.calculator_Request_Response_Add_XSD_VALIDATION = [[
   <xs:element name="AddResponse" type="tem:AddResponseType" xmlns:tem="http://tempuri.org/"/>
   <xs:complexType name="AddResponseType">
     <xs:sequence>
-      <xs:element type="xs:string" name="AddResult"/>
+      <xs:element type="xs:integer" name="AddResult"/>
     </xs:sequence>
   </xs:complexType>
 </xs:schema>]]
@@ -492,10 +492,28 @@ request_common.calculator_Request_Response_Subtract_XSD_VALIDATION = [[
   <xs:element name="SubtractResponse" type="tem:SubtractResponseType" xmlns:tem="http://tempuri.org/"/>
   <xs:complexType name="SubtractResponseType">
     <xs:sequence>
-      <xs:element type="xs:string" name="SubtractResult"/>
+      <xs:element type="xs:integer" name="SubtractResult"/>
     </xs:sequence>
   </xs:complexType>
 </xs:schema>]]
+
+request_common.calculator_Request_Response_Multiply_XSD_VALIDATION = [[
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Multiply" type="tem:MultiplyType" xmlns:tem="http://tempuri.org/"/>
+  <xs:complexType name="MultiplyType">
+    <xs:sequence>
+      <xs:element type="xs:integer" name="intA" minOccurs="1"/>
+      <xs:element type="xs:integer" name="intB" minOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MultiplyResponse" type="tem:MultiplyResponseType" xmlns:tem="http://tempuri.org/"/>
+  <xs:complexType name="MultiplyResponseType">
+    <xs:sequence>
+      <xs:element type="xs:integer" name="MultiplyResult"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>]]
+
 
 request_common.calculator_Request_XSD_API_VALIDATION_invalid = [[
 s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema">
@@ -632,6 +650,20 @@ request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Add_Expected_intB_F
   </soap:Body>
 </soap:Envelope>]]
 
+request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Add_Expected_specific_intB_Failed_Client_verbose = [[
+<%?xml version="1.0" encoding="utf%-8"%?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>Request processing %- XSD validation failed</faultstring>
+      <detail>
+        <errorMessage>Error Node: Add, Error code: 1871, Line: 4, Message: Element '{http://tempuri.org/}Add': Missing child element%(s%). Expected is %( {http://tempuri.org/}intB_Add %).</errorMessage>
+      </detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>]]
+
 request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Subtract_Expected_intB_Failed_Client_verbose = [[
 <%?xml version="1.0" encoding="utf%-8"%?>
 <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
@@ -645,6 +677,21 @@ request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Subtract_Expected_i
     </soap:Fault>
   </soap:Body>
 </soap:Envelope>]]
+
+request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Subtract_Expected_specific_intB_Failed_Client_verbose = [[
+<%?xml version="1.0" encoding="utf%-8"%?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>Request processing %- XSD validation failed</faultstring>
+      <detail>
+        <errorMessage>Error Node: Subtract, Error code: 1871, Line: 4, Message: Element '{http://tempuri.org/}Subtract': Missing child element%(s%). Expected is %( {http://tempuri.org/}intB_Subtract %).</errorMessage>
+      </detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>]]
+
 
 request_common.calculator_Request_XSD_SOAP_VALIDATION_REQUEST_empty_SOAP_Failed_Client_verbose = [[
 <%?xml version="1.0" encoding="utf%-8"%?>
@@ -902,25 +949,34 @@ request_common.calculatorWSDL_req_res_multiple_imports_Ok = [[
   <wsdl:documentation>tempuri.org - Add and Subtract calculation
   </wsdl:documentation>
   <wsdl:types>
-    	<!-- XSD schema for Add (Request and Response) -->
-      <xsd:schema
+    <!-- XSD schema for Add (Request and Response) -->
+    <xsd:schema
         xmlns:tns="http://schemas.xmlsoap.org/soap/envelope/"
         targetNamespace="http://schemas.xmlsoap.org/soap/envelope/"
         attributeFormDefault="qualified"
         elementFormDefault="qualified">
       <xsd:import namespace="http://tempuri.org/" schemaLocation="http://localhost:9000/tempuri.org.req.res.add.xsd"/>
     </xsd:schema>
-		<!-- XSD schema for Subtract (Request and Response) -->
-      <xsd:schema
+    <!-- XSD schema for Subtract (Request and Response) -->
+    <xsd:schema
         xmlns:tns="http://schemas.xmlsoap.org/soap/envelope/"
         targetNamespace="http://schemas.xmlsoap.org/soap/envelope/"
         attributeFormDefault="qualified"
         elementFormDefault="qualified">
       <xsd:import namespace="http://tempuri.org/" schemaLocation="http://localhost:9000/tempuri.org.req.res.subtract.xsd"/>
     </xsd:schema>
+	<!-- XSD schema for Multiply - (Request and Response) -->
+    <xsd:schema
+        xmlns:tns="http://schemas.xmlsoap.org/soap/envelope/"
+        targetNamespace="http://schemas.xmlsoap.org/soap/envelope/"
+        attributeFormDefault="qualified"
+        elementFormDefault="qualified">
+      <xsd:import namespace="http://tempuri.org/" schemaLocation="http://localhost:9000/tempuri.org.req.res.multiply.xsd"/>
+    </xsd:schema>
   </wsdl:types>
 </wsdl:definitions>
 ]]
+
 
 request_common.calculatorWSDL_req_res_multiple_imports_ko = [[
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -951,7 +1007,7 @@ request_common.calculatorWSDL_req_res_multiple_imports_ko = [[
 </wsdl:definitions>
 ]]
 
-request_common.calculatorWSDL_with_async_download_Failed = [[
+request_common.calculatorWSDL_with_download_Failed = [[
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
                   xmlns:tns="http://tempuri.org/"
@@ -997,15 +1053,7 @@ request_common.calculatorWSDL_no_import_multiple_xsd_ok = [[
       </s:element>
     </s:schema>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema">
-      <s:element name="Add">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="intA" type="s:int" />
-            <s:element minOccurs="0" maxOccurs="1" name="intB" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="Mutliple">
+      <s:element name="Multiply">
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="intA" type="s:int" />
@@ -1018,6 +1066,50 @@ request_common.calculatorWSDL_no_import_multiple_xsd_ok = [[
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="intA" type="s:int" />
             <s:element minOccurs="1" maxOccurs="1" name="intB" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+</wsdl:definitions>
+]]
+
+request_common.calculatorWSDL_no_import_multiple_xsd_with_specific_intB_parameter_name_ko = [[
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:jms="http://cxf.apache.org/transports/jms">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema">
+      <s:element name="Divide">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intA" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="intB_Divide" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Add">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intA" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="intB_Add" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema">
+      <s:element name="Multiply">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intA" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="intB_Multiply" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Subtract">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="intA" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="intB_Subtract" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -2331,21 +2423,36 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		}
 	}
 
-	local calculator_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok = blue_print.routes:insert{
+	local calculator_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_Multiply_in_XSD3_with_verbose_ok = blue_print.routes:insert{
 		service = calculator_service,
-		paths = { "/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok" }
+		paths = { "/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_Multiply_in_XSD3_with_verbose_ok" }
 		}
 	blue_print.plugins:insert {
 		name = PLUGIN_NAME,
-		route = calculator_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
+		route = calculator_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_Multiply_in_XSD3_with_verbose_ok,
 		config = {
 			VerboseRequest = true,
 			ExternalEntityLoader_CacheTTL = 15,
 			xsdApiSchema = request_common.calculatorWSDL_req_res_multiple_imports_Ok,
 			xsdApiSchemaInclude = {
 				["http://localhost:9000/tempuri.org.req.res.add.xsd"] = request_common.calculator_Request_Response_Add_XSD_VALIDATION,
-				["http://localhost:9000/tempuri.org.req.res.subtract.xsd"] = request_common.calculator_Request_Response_Subtract_XSD_VALIDATION,
+				["http://localhost:9000/tempuri.org.req.res.subtract.xsd"] = "<*** XSD BADLY DEFINED ***>",
+				["http://localhost:9000/tempuri.org.req.res.multiply.xsd"] = request_common.calculator_Request_Response_Multiply_XSD_VALIDATION,
 			},
+		}
+	}
+
+	local calculatorWSDL_with_multiple_XSD_with_specific_intB_parameter_name_with_verbose_ko = blue_print.routes:insert{
+		service = calculator_service,
+		paths = { "/calculatorWSDL_with_multiple_XSD_with_specific_intB_parameter_name_with_verbose_ko" }
+		}
+	blue_print.plugins:insert {
+		name = PLUGIN_NAME,
+		route = calculatorWSDL_with_multiple_XSD_with_specific_intB_parameter_name_with_verbose_ko,
+		config = {
+			VerboseRequest = true,
+			ExternalEntityLoader_CacheTTL = 15,
+			xsdApiSchema = request_common.calculatorWSDL_no_import_multiple_xsd_with_specific_intB_parameter_name_ko,
 		}
 	}
 
@@ -3156,10 +3263,9 @@ function request_common._2_WSDL_Validation_no_Import_multiple_XSD_Power_not_defi
 	assert.matches(request_common.calculator_Request_XSD_API_VALIDATION_Power_Failed_Client_verbose, body)
 end
 
-
 function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Add_in_XSD1_with_verbose_ok (assert, client)
 	-- invoke a test request
-	local r = client:post("/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
+	local r = client:post("/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_Multiply_in_XSD3_with_verbose_ok", {
 		headers = {
 			["Content-Type"] = "text/xml;charset=utf-8",
 		},
@@ -3173,25 +3279,42 @@ function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Add_in_XSD
 	assert.matches('<AddResult>12</AddResult>', body)
 end
 
-function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Subtract_in_XSD2_with_verbose_ok (assert, client)
+function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Subtract_in_XSD2_badly_defined_with_verbose_ko (assert, client)
 	-- invoke a test request
-	local r = client:post("/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
+	local r = client:post("/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_Multiply_in_XSD3_with_verbose_ok", {
 		headers = {
 			["Content-Type"] = "text/xml;charset=utf-8",
 		},
 		body = request_common.calculator_Subtract_Full_Request,
 	})
 
+	-- validate that the request failed: response status 500, Content-Type and right match
+	local body = assert.response(r).has.status(500)
+	local content_type = assert.response(r).has.header("Content-Type")
+	assert.matches("text/xml%;%s-charset=utf%-8", content_type)
+	assert.matches("Invalid XSD schema. Error code: 68, Line: 1, Message: StartTag: invalid element name%. Error Node: import, Error code: 3067, Line: 2, Message: Element '{http://www.w3.org/2001/XMLSchema}import': Failed to parse the XML resource 'http://localhost:9000/tempuri%.org%.req%.res%.subtract%.xsd'%.", body)
+end
+
+function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Multiply_in_XSD3_with_verbose_ok (assert, client)
+	-- invoke a test request
+	local r = client:post("/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_Multiply_in_XSD3_with_verbose_ok", {
+		headers = {
+			["Content-Type"] = "text/xml;charset=utf-8",
+		},
+		body = request_common.calculator_Multiply_Full_Request,
+	})
+
 	-- validate that the request succeeded: response status 200, Content-Type and right match
 	local body = assert.response(r).has.status(200)
 	local content_type = assert.response(r).has.header("Content-Type")
 	assert.matches("text/xml%;%s-charset=utf%-8", content_type)
-	assert.matches("<SubtractResult>4</SubtractResult>", body)
+	assert.matches("<MultiplyResult>40</MultiplyResult>", body)
 end
 
-function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Add_in_XSD1_with_verbose_ko (assert, client)
+
+function request_common._2_WSDL_Validation_with_multiple_XSD_with_specific_intB_parameter_name_Add_in_XSD1_with_verbose_ko (assert, client)
 	-- invoke a test request
-	local r = client:post("/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
+	local r = client:post("/calculatorWSDL_with_multiple_XSD_with_specific_intB_parameter_name_with_verbose_ko", {
 		headers = {
 			["Content-Type"] = "text/xml;charset=utf-8",
 		},
@@ -3202,12 +3325,12 @@ function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Add_in_XSD
 	local body = assert.response(r).has.status(500)
 	local content_type = assert.response(r).has.header("Content-Type")
 	assert.matches("text/xml%;%s-charset=utf%-8", content_type)
-	assert.matches(request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Add_Expected_intB_Failed_Client_verbose, body)
+	assert.matches(request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Add_Expected_specific_intB_Failed_Client_verbose, body)
 end
 
-function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Subtract_in_XSD2_with_verbose_ko (assert, client)
+function request_common._2_WSDL_Validation_with_multiple_XSD_with_specific_intB_parameter_name_Subtract_in_XSD2_with_verbose_ko (assert, client)
 	-- invoke a test request
-	local r = client:post("/calculatorWSDL_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok", {
+	local r = client:post("/calculatorWSDL_with_multiple_XSD_with_specific_intB_parameter_name_with_verbose_ko", {
 		headers = {
 			["Content-Type"] = "text/xml;charset=utf-8",
 		},
@@ -3218,7 +3341,7 @@ function request_common._2_WSDL_Validation_with_multiple_XSD_imported_Subtract_i
 	local body = assert.response(r).has.status(500)
 	local content_type = assert.response(r).has.header("Content-Type")
 	assert.matches("text/xml%;%s-charset=utf%-8", content_type)
-	assert.matches(request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Subtract_Expected_intB_Failed_Client_verbose, body)
+	assert.matches(request_common.calculator_Request_XSD_API_VALIDATION_REQUEST_Subtract_Expected_specific_intB_Failed_Client_verbose, body)
 end
 
 function request_common._2_WSDL_v2_Validation_no_Import_wsdl_defaultNS_xsd_schema_with_verbose_ok (assert, client)

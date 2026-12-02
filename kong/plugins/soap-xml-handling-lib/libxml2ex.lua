@@ -378,7 +378,6 @@ function libxml2ex.xmlSchemaValidateDoc (validation_context, xml_doc, verbose)
   xml2.xmlSchemaSetValidStructuredErrors(validation_context, kong.xmlSoapLibxmlErrorHandler, nil)
 
   local is_valid = xml2.xmlSchemaValidateDoc (validation_context, xml_doc)
-
   return tonumber(is_valid), kong.ctx.shared.xmlSoapErrMessage
 end
 -- Avoid 'nginx: lua atpanic: Lua VM crashed, reason: bad callback' => disable the JIT
@@ -396,7 +395,6 @@ function libxml2ex.xmlSchemaValidateOneElement(validation_context, xmlNodePtr, v
   xml2.xmlSchemaSetValidStructuredErrors(validation_context, kong.xmlSoapLibxmlErrorHandler, nil)
     
   local is_valid = xml2.xmlSchemaValidateOneElement (validation_context, xmlNodePtr)
-  
   return tonumber(is_valid), kong.ctx.shared.xmlSoapErrMessage
 end
 -- Avoid 'nginx: lua atpanic: Lua VM crashed, reason: bad callback' => disable the JIT

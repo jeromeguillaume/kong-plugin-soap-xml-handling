@@ -277,7 +277,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             ExternalEntityLoader_CacheTTL = 15,
-            xsdApiSchema = request_common.calculatorWSDL_with_async_download_Failed
+            xsdApiSchema = request_common.calculatorWSDL_with_download_Failed
           }
         }
         blue_print.plugins:insert {
@@ -309,7 +309,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseResponse = true,
             ExternalEntityLoader_CacheTTL = 15,
-            xsdApiSchema = request_common.calculatorWSDL_with_async_download_Failed
+            xsdApiSchema = request_common.calculatorWSDL_with_download_Failed
           }
         }
         

@@ -1733,3 +1733,6 @@ The Load testing benchmark is performed with K6. See [LOADTESTING.md](LOADTESTIN
     - Checking & preventing circular `<import>`s
     - Limiting the maximum recursive import depth
   - Validation of `SOAPAction` Http header: removed the inappropiated usage of `loadXMLwithRecursiveImport` (and replaced it by `xmlReadMemory`) for asynchronous download
+- v1.5.0:
+  - Deprecated sync/async
+  - Improved detection of error messages when multiple XSD files are present, some of which are correctly defined while others are not
