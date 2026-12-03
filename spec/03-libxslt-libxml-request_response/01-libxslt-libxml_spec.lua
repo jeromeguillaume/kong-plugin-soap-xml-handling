@@ -10,9 +10,9 @@ local PLUGIN_NAME    = pluginRequest..","..pluginResponse
 local xsltLibrary    = "libxslt"
 
 for _, strategy in helpers.all_strategies() do
-  if strategy == "off" then
-    goto continue
-  end
+  --if strategy == "off" then
+  --  goto continue
+  --end
 
 	describe(PLUGIN_NAME .. ": [#" .. strategy .. "]", function()
     -- Will be initialized before_each nested test
@@ -228,7 +228,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_same_wsdl_verbose_route,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 15,
+            cacheTTL = 15,
             xsdApiSchema = request_common.calculatorWSDL_with_async_download_Ok
           }
         }
@@ -237,7 +237,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_same_wsdl_verbose_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 15,
+            cacheTTL = 15,
             xsdApiSchema = request_common.calculatorWSDL_with_async_download_Ok
           }
         }
@@ -276,7 +276,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_wsdl_invalid_import_request_verbose_route,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 15,
+            cacheTTL = 15,
             xsdApiSchema = request_common.calculatorWSDL_with_download_Failed
           }
         }
@@ -285,7 +285,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_wsdl_invalid_import_request_verbose_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 15,
+            cacheTTL = 15,
             xsdApiSchema = request_common.calculatorWSDL_with_async_download_Ok
           }
         }
@@ -299,7 +299,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_wsdl_invalid_import_response_verbose_route,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 15,
+            cacheTTL = 15,
             xsdApiSchema = request_common.calculatorWSDL_with_async_download_Ok
           }
         }
@@ -308,7 +308,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_wsdl_invalid_import_response_verbose_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 15,
+            cacheTTL = 15,
             xsdApiSchema = request_common.calculatorWSDL_with_download_Failed
           }
         }

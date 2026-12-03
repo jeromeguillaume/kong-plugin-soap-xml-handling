@@ -22,9 +22,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -36,9 +34,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -52,9 +48,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -66,9 +60,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -82,9 +74,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -96,9 +86,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -112,9 +100,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -126,9 +112,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -142,9 +126,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -156,9 +138,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -172,9 +152,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -186,9 +164,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -202,9 +178,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -216,9 +190,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -232,9 +204,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -246,9 +216,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -262,9 +230,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -276,9 +242,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -292,9 +256,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -306,9 +268,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -322,9 +282,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -336,9 +294,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -352,9 +308,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -366,9 +320,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -382,9 +334,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -396,9 +346,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -412,9 +360,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -426,9 +372,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -442,9 +386,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -456,9 +398,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -472,9 +412,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -486,9 +424,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -502,9 +438,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -516,9 +450,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -532,9 +464,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -546,9 +476,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -562,9 +490,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -576,9 +502,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -592,9 +516,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -606,9 +528,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -622,9 +542,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -636,9 +554,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -652,9 +568,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -666,9 +580,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -682,9 +594,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -696,9 +606,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -712,9 +620,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -726,9 +632,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -742,9 +646,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -756,9 +658,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -772,9 +672,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -786,9 +684,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -802,9 +698,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -816,9 +710,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -832,9 +724,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -846,9 +736,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -862,9 +750,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -876,9 +762,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -892,9 +776,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -906,9 +788,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -922,9 +802,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -936,9 +814,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -952,9 +828,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -966,9 +840,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -982,9 +854,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -996,9 +866,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1012,9 +880,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1026,9 +892,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1042,9 +906,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1056,9 +918,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1072,9 +932,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1086,9 +944,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1102,9 +958,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1116,9 +970,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1132,9 +984,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1146,9 +996,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1162,9 +1010,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1176,9 +1022,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1192,9 +1036,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1206,9 +1048,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1222,9 +1062,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1236,9 +1074,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1252,9 +1088,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1266,9 +1100,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1282,9 +1114,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1296,9 +1126,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1312,9 +1140,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1326,9 +1152,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1342,9 +1166,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1356,9 +1178,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1372,9 +1192,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1386,9 +1204,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1402,9 +1218,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1416,9 +1230,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1432,9 +1244,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1446,9 +1256,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1462,9 +1270,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1476,9 +1282,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1492,9 +1296,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1506,9 +1308,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1522,9 +1322,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1536,9 +1334,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1552,9 +1348,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1566,9 +1360,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1582,9 +1374,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1596,9 +1386,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1612,9 +1400,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1626,9 +1412,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1642,9 +1426,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1656,9 +1438,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1672,9 +1452,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1686,9 +1464,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1702,9 +1478,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1716,9 +1490,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1732,9 +1504,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1746,9 +1516,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1762,9 +1530,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1776,9 +1542,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1792,9 +1556,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1806,9 +1568,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1822,9 +1582,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1836,9 +1594,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1852,9 +1608,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1866,9 +1620,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1882,9 +1634,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1896,9 +1646,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1912,9 +1660,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1926,9 +1672,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1942,9 +1686,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1956,9 +1698,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1972,9 +1712,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -1986,9 +1724,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2002,9 +1738,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2016,9 +1750,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2032,9 +1764,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2046,9 +1776,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2062,9 +1790,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2076,9 +1802,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2092,9 +1816,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2106,9 +1828,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2122,9 +1842,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2136,9 +1854,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2152,9 +1868,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2166,9 +1880,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2182,9 +1894,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2196,9 +1906,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2212,9 +1920,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2226,9 +1932,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2242,9 +1946,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2256,9 +1958,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2272,9 +1972,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2286,9 +1984,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2302,9 +1998,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2316,9 +2010,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2332,9 +2024,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2346,9 +2036,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2362,9 +2050,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2376,9 +2062,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2392,9 +2076,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2406,9 +2088,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2422,9 +2102,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2436,9 +2114,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2452,9 +2128,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2466,9 +2140,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2482,9 +2154,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2496,9 +2166,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2512,9 +2180,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2526,9 +2192,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2542,9 +2206,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2556,9 +2218,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2572,9 +2232,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2586,9 +2244,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2602,9 +2258,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2616,9 +2270,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2632,9 +2284,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2646,9 +2296,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2662,9 +2310,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2676,9 +2322,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2692,9 +2336,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2706,9 +2348,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2722,9 +2362,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2736,9 +2374,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2752,9 +2388,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2766,9 +2400,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2782,9 +2414,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2796,9 +2426,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2812,9 +2440,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2826,9 +2452,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2842,9 +2466,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2856,9 +2478,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2872,9 +2492,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2886,9 +2504,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2902,9 +2518,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2916,9 +2530,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2932,9 +2544,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2946,9 +2556,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2962,9 +2570,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2976,9 +2582,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -2992,9 +2596,7 @@ services:
     plugins:
     - name: soap-xml-request-handling      
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseRequest: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}
@@ -3006,9 +2608,7 @@ services:
       - https
     - name: soap-xml-response-handling
       config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdSoapSchema: /kong-plugin/spec/fixtures/calculator/XML_2_JSON/2_6_xml2json.xsd
         xsdSoapSchemaInclude: {}

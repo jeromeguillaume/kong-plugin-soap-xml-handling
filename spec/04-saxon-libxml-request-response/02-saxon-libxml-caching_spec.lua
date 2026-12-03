@@ -13,9 +13,9 @@ local pluginResponse = caching_common.pluginResponse
 local PLUGIN_NAME    = pluginRequest..","..pluginResponse
 
 for _, strategy in helpers.all_strategies() do
-  if strategy == "off" then
-    goto continue
-  end
+  --if strategy == "off" then
+  --  goto continue
+  --end
 
 	describe(PLUGIN_NAME .. ": [#" .. strategy .. "]", function()
     
@@ -71,7 +71,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_REQ_RES_XSLT_beforeXSD_with_xslt_Params_ok_route,
           config = {
             xsltLibrary = caching_common.libsaxon,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsltTransformBefore = request_common.calculator_Request_XSLT_BEFORE_with_params,
             xsltParams = {
               ["intA_param"] = "1111",
@@ -84,7 +84,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_REQ_RES_XSLT_beforeXSD_with_xslt_Params_ok_route,
           config = {
             xsltLibrary = caching_common.libsaxon,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsltTransformBefore = response_common.calculator_Response_XSLT_BEFORE_with_params,
             xsltParams = {
               ["result_tag"] = "kongResultFromParam",
@@ -103,7 +103,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             xsltLibrary = caching_common.libsaxon,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsltTransformBefore = [[xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
               </xsl:stylesheet>
             ]]
@@ -120,7 +120,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseResponse = true,
             xsltLibrary = caching_common.libsaxon,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsltTransformBefore = response_common.calculator_XSLT_invalid
           }
         }

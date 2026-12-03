@@ -13,9 +13,9 @@ local PLUGIN_NAME    = pluginRequest..","..pluginResponse
 local xsltLibrary = "libxslt"
 
 for _, strategy in helpers.all_strategies() do
-  if strategy == "off" then
-    goto continue
-  end
+  --if strategy == "off" then
+  --  goto continue
+  --end
 
 	describe(PLUGIN_NAME .. ": [#" .. strategy .. "]", function()
     -- Will be initialized before_each nested test
@@ -205,7 +205,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_XSD_Validation_for_Request_with_Commented_Schema_for_SOAP_11_12_and_API_with_verbose_ok,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdApiSchema = request_common.commentForEmptyXSD,
             xsdSoapSchema = request_common.commentForEmptyXSD,
             xsdSoap12Schema = request_common.commentForEmptyXSD
@@ -221,7 +221,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_XSD_Validation_for_Request_with_Commented_Schema_for_SOAP_11_and_API_with_verbose_ok,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdApiSchema = request_common.commentForEmptyXSD,
             xsdSoapSchema = request_common.commentForEmptyXSD,
             xsdSoap12Schema = soap12_common.soap12_XSD,
@@ -240,7 +240,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_XSD_Validation_for_Request_with_Commented_Schema_SOAP_12_and_API_with_verbose_ok,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdApiSchema = request_common.commentForEmptyXSD,
             xsdSoap12Schema = request_common.commentForEmptyXSD
           }
@@ -255,7 +255,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_XSD_Validation_for_Response_with_Commented_Schema_SOAP_11_12_and_API_with_verbose_ok,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdApiSchema = request_common.commentForEmptyXSD,
             xsdSoapSchema = request_common.commentForEmptyXSD,
             xsdSoap12Schema = request_common.commentForEmptyXSD
@@ -271,7 +271,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_XSD_Validation_for_Response_with_Commented_Schema_for_SOAP_11_and_API_with_verbose_ok,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdApiSchema = request_common.commentForEmptyXSD,
             xsdSoapSchema = request_common.commentForEmptyXSD,
             xsdSoap12Schema = soap12_common.soap12_XSD,
@@ -290,7 +290,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_XSD_Validation_for_Response_with_Commented_Schema_SOAP_12_and_API_with_verbose_ok,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdApiSchema = request_common.commentForEmptyXSD,
             xsdSoap12Schema = request_common.commentForEmptyXSD
           }
@@ -305,7 +305,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorXSD_Validation_for_Request_SOAP11_envelope_SOAP12_Content_Type_No_SOAP_Body_with_verbose_ok_route,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdSoap12Schema = soap12_common.soap12_XSD,
             xsdSoap12SchemaInclude = {
               ["http://www.w3.org/2001/xml.xsd"] = soap12_common.soap12_import_XML_XSD

@@ -13,9 +13,9 @@ local PLUGIN_NAME    = pluginRequest..","..pluginResponse
 local xsltLibrary    = "libxslt"
 
 for _, strategy in helpers.all_strategies() do
-  if strategy == "off" then
-    goto continue
-  end
+  --if strategy == "off" then
+  --  goto continue
+  --end
 
 	describe(PLUGIN_NAME .. ": [#" .. strategy .. "]", function()
     -- Will be initialized before_each nested test
@@ -61,7 +61,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             xsltLibrary = xsltLibrary,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsltTransformBefore = "/kong-plugin/spec/fixtures/calculator/1_XSLT_BEFORE.xslt",
             xsdSoapSchema = "/kong-plugin/spec/fixtures/calculator/2_6_soap11.xsd",
             xsdApiSchema = "/kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12.wsdl",
@@ -81,7 +81,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_fullSoapXml_handling_Request_Response_xml_def_file_no_import_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,            
+            cacheTTL = 3600,            
             xsltLibrary = caching_common.libxslt,
             xsltTransformBefore = "/kong-plugin/spec/fixtures/calculator/5_XSLT_BEFORE.xslt",
             xsdSoapSchema = "/kong-plugin/spec/fixtures/calculator/2_6_soap11.xsd",
@@ -100,7 +100,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             xsltLibrary = xsltLibrary,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             filePathPrefix = "/kong-plugin/spec/fixtures/calculator",
             xsltTransformBefore = "1_XSLT_BEFORE.xslt",
             xsdSoapSchema = "2_6_soap11.xsd",
@@ -121,7 +121,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_fullSoapXml_handling_Request_Response_xml_def_file_path_prefix_no_import_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,            
+            cacheTTL = 3600,            
             xsltLibrary = caching_common.libxslt,
             filePathPrefix = "/kong-plugin/spec/fixtures/calculator",
             xsltTransformBefore = "5_XSLT_BEFORE.xslt",
@@ -141,7 +141,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             xsltLibrary = xsltLibrary,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             filePathPrefix = "/kong-plugin/spec/fixtures/calculator/empty1/empty2",
             xsltTransformBefore = "../../1_XSLT_BEFORE.xslt",
             xsdSoapSchema = "../../2_6_soap11.xsd",
@@ -162,7 +162,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_fullSoapXml_handling_Request_Response_xml_def_file_path_prefix_relative_path_no_import_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,            
+            cacheTTL = 3600,            
             xsltLibrary = caching_common.libxslt,
             filePathPrefix = "/kong-plugin/spec/fixtures/calculator/empty1/empty2",
             xsltTransformBefore = "../../5_XSLT_BEFORE.xslt",
@@ -182,7 +182,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             xsltLibrary = xsltLibrary,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             -- The '___DOES_NOT_EXIST___ is intentionally set to a non-existing path and is ignored because all other files path start by '/'
             filePathPrefix = "/kong-plugin/spec/fixtures/___DOES_NOT_EXIST___",
             xsltTransformBefore = "/kong-plugin/spec/fixtures/calculator/1_XSLT_BEFORE.xslt",
@@ -204,7 +204,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_fullSoapXml_handling_Request_Response_xml_def_file_root_ignoring_path_prefix_no_import_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,            
+            cacheTTL = 3600,            
             xsltLibrary = caching_common.libxslt,
             -- The '___DOES_NOT_EXIST___ is intentionally set to a non-existing path and is ignored bacause all other files path start by '/'
             filePathPrefix = "/kong-plugin/spec/fixtures/___DOES_NOT_EXIST___",
@@ -224,7 +224,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_soap12_with_multiple_XSD_http_imported_with_include_definition_xml_def_file_Add_in_XSD1_Subtract_in_XSD2_with_verbose_route,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdSoap12Schema = "/kong-plugin/spec/fixtures/calculator/2_6_soap12.xsd",
             xsdSoap12SchemaInclude = {
               ["http://www.w3.org/2001/xml.xsd"] = "/kong-plugin/spec/fixtures/calculator/2_6_soap12_2001_xml.xsd"
@@ -241,7 +241,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_soap12_with_multiple_XSD_http_imported_with_include_definition_xml_def_file_Add_in_XSD1_Subtract_in_XSD2_with_verbose_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdSoap12Schema = "/kong-plugin/spec/fixtures/calculator/2_6_soap12.xsd",
             xsdSoap12SchemaInclude = {
               ["http://www.w3.org/2001/xml.xsd"] = "/kong-plugin/spec/fixtures/calculator/2_6_soap12_2001_xml.xsd"
@@ -263,7 +263,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_soap12_with_multiple_XSD_file_imported_with_include_definition_xml_def_file_Add_in_XSD1_Subtract_in_XSD2_with_verbose_route,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdSoap12Schema = "/kong-plugin/spec/fixtures/calculator/2_6_soap12_file_import.xsd",
             xsdApiSchema = "/kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_file_import.wsdl"
           }
@@ -273,7 +273,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_soap12_with_multiple_XSD_file_imported_with_include_definition_xml_def_file_Add_in_XSD1_Subtract_in_XSD2_with_verbose_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             xsdSoap12Schema = "/kong-plugin/spec/fixtures/calculator/2_6_soap12_file_import.xsd",
             xsdApiSchema = "/kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_file_import.wsdl"
           }
@@ -544,7 +544,7 @@ for _, strategy in helpers.all_strategies() do
 			      customFaultXslt = "0_XSLT_Custom_Fault.xslt",
             VerboseRequest = true,
             xsltLibrary = xsltLibrary,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             filePathPrefix = "/kong-plugin/spec/fixtures/calculator",
             xsdApiSchema = "2_6_WSDL11_soap12.wsdl",            
           }
@@ -557,7 +557,7 @@ for _, strategy in helpers.all_strategies() do
 			      customFaultXslt = "0_XSLT_Custom_Fault.xslt",
             VerboseResponse = true,
             xsltLibrary = xsltLibrary,
-            ExternalEntityLoader_CacheTTL = 3600,
+            cacheTTL = 3600,
             filePathPrefix = "/kong-plugin/spec/fixtures/calculator",
             xsdApiSchema = "2_6_WSDL11_soap12_KongResult.wsdl"
           }

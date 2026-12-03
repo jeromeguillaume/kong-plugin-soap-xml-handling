@@ -1383,7 +1383,7 @@ function response_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculatorWSDL_XSD_Validation_for_SOAP_11_and_API_with_Commented_Schema_with_verbose_ok,
 		config = {
 			VerboseResponse = true,
-			ExternalEntityLoader_CacheTTL = 3600,
+			cacheTTL = 3600,
 			xsdApiSchema = request_common.commentForEmptyXSD,
 			xsdSoapSchema = request_common.commentForEmptyXSD,
 			xsdSoap12Schema = request_common.commentForEmptyXSD

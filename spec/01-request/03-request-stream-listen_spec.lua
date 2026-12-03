@@ -9,9 +9,9 @@ local PLUGIN_NAME    = pluginRequest
 local xsltLibrary = "libxslt"
 
 for _, strategy in helpers.all_strategies() do
-  if strategy == "off" then
-    goto continue
-  end
+  --if strategy == "off" then
+  --  goto continue
+  --end
 
 	describe(PLUGIN_NAME .. ": [#" .. strategy .. "]", function()
     -- Will be initialized before_each nested test
@@ -60,7 +60,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 15,
+            cacheTTL = 15,
             xsdApiSchema = request_common.calculatorWSDL_req_res_multiple_imports_Ok,
             xsdApiSchemaInclude = {
               ["http://localhost:9000/tempuri.org.req.res.add.xsd"] = request_common.calculator_Request_Response_Add_XSD_VALIDATION,

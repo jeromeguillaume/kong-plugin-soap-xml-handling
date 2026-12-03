@@ -12,9 +12,9 @@ local pluginResponse = caching_common.pluginResponse
 local PLUGIN_NAME    = pluginRequest..","..pluginResponse
 
 for _, strategy in helpers.all_strategies() do
-  if strategy == "off" then
-    goto continue
-  end
+  --if strategy == "off" then
+  --  goto continue
+  --end
 
 	describe(PLUGIN_NAME .. ": [#" .. strategy .. "]", function()
     
@@ -64,7 +64,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             xsltLibrary = caching_common.libxslt,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsltTransformBefore = request_common.calculator_Request_XSLT_AFTER,
             xsdApiSchema = soapAction_common.calculatorWSDL11_soap_soap12,
             xsltTransformAfter = caching_common.calculator_Request_XSLT_change_intB,
@@ -83,7 +83,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_fullSoapXml_handling_Request_Response_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,            
+            cacheTTL = caching_common.TTL,            
             xsltLibrary = caching_common.libxslt,
             xsdApiSchema = response_common.calculator_Response_XSD_VALIDATION_Kong,
             xsltTransformBefore = response_common.calculator_Response_XSLT_BEFORE,
@@ -101,7 +101,7 @@ for _, strategy in helpers.all_strategies() do
           config = {
             VerboseRequest = true,
             xsltLibrary = caching_common.libxslt,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             wsdlApiRecursiveWsdlImport = true,
             xsltTransformBefore = request_common.calculator_Request_XSLT_AFTER,
             xsdApiSchema = request_common.calculatorWSDL11_Request_Response_WSDL_dependencies_import_ok,
@@ -127,7 +127,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_fullSoapXml_handling_Request_Response_import_and_merge_WSDL_dependencies_ok_route,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             wsdlApiRecursiveWsdlImport = true,       
             xsltLibrary = caching_common.libxslt,
             xsdApiSchema = request_common.calculatorWSDL11_Request_Response_WSDL_dependencies_import_ok,
@@ -151,7 +151,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_with_invalid_import_route,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsdApiSchema = request_common.calculatorWSDL_with_download_Failed,
             xsdSoapSchema = request_common.commentForEmptyXSD
           }
@@ -166,7 +166,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsdApiSchema = request_common.calculatorWSDL_req_res_multiple_imports_Ok,
             xsdApiSchemaInclude = {
               ["http://localhost:9000/tempuri.org.req.res.add.xsd"] = request_common.calculator_Request_Response_Add_XSD_VALIDATION,
@@ -179,7 +179,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculatorWSDL_with_multiple_imports_include_XSD_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsdApiSchema = request_common.calculatorWSDL_req_res_multiple_imports_Ok,
             xsdApiSchemaInclude = {
               ["http://localhost:9000/tempuri.org.req.res.add.xsd"] = request_common.calculator_Request_Response_Add_XSD_VALIDATION,
@@ -230,7 +230,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_wsdl11_soap_xsd_defined_instead_of_wsdl_ko,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsdApiSchema = request_common.calculator_Request_XSD_VALIDATION,          
             SOAPAction_Header = "yes"        
           }
@@ -245,7 +245,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_soap12_with_included_import_route_ok,
           config = {
             VerboseRequest = false,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsdSoap12Schema = soap12_common.soap12_XSD,
             xsdSoap12SchemaInclude = {
               ["http://www.w3.org/2001/xml.xsd"] = soap12_common.soap12_import_XML_XSD
@@ -257,7 +257,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_soap12_with_included_import_route_ok,
           config = {
             VerboseResponse = false,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsdSoap12Schema = soap12_common.soap12_XSD,
             xsdSoap12SchemaInclude = {
               ["http://www.w3.org/2001/xml.xsd"] = soap12_common.soap12_import_XML_XSD
@@ -274,7 +274,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_xsd_soap_invalid_verbose_route,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsdSoapSchema = request_common.calculator_Request_XSD_API_VALIDATION_invalid
           }
         }
@@ -288,7 +288,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_multiple_soap_xsd_with_included_import_route_ok,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,            
+            cacheTTL = caching_common.TTL,            
             xsdSoap12Schema = soap12_common.soap12_XSD,
             xsdSoap12SchemaInclude = {
               ["http://www.w3.org/2001/xml.xsd"] = soap12_common.soap12_import_XML_XSD
@@ -300,7 +300,7 @@ for _, strategy in helpers.all_strategies() do
           route = calculator_multiple_soap_xsd_with_included_import_route_ok,
           config = {
             VerboseResponse = true,
-            ExternalEntityLoader_CacheTTL = caching_common.TTL,
+            cacheTTL = caching_common.TTL,
             xsdSoap12Schema = soap12_common.soap12_XSD,
             xsdSoap12SchemaInclude = {
               ["http://www.w3.org/2001/xml.xsd"] = soap12_common.soap12_import_XML_XSD

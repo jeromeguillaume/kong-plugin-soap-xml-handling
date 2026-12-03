@@ -12,7 +12,7 @@ return {
         fields = {
           { customFaultCode = { type = "integer", between = { 100, 599 }, required = false }, },
           { customFaultXslt = { type = "string", required = false }, },
-          { ExternalEntityLoader_CacheTTL = { type = "integer", default = 3600, required = false }, },
+          { cacheTTL = { type = "integer", default = 3600, required = false }, },
           { filePathPrefix = typedefs.path { required = false } },
           { ignoreProcessIfServiceHttpError = { type = "boolean", default = false }, },
           { VerboseResponse = { type = "boolean", default = false }, },

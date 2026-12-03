@@ -484,7 +484,7 @@ function xmlgeneral.initializeContextualDataExternalEntities (plugin_conf)
   if kong.ctx.shared.xmlSoapExternalEntity == nil then
     kong.ctx.shared.xmlSoapExternalEntity = {}
   end
-  kong.ctx.shared.xmlSoapExternalEntity.cacheTTL                = plugin_conf.ExternalEntityLoader_CacheTTL
+  kong.ctx.shared.xmlSoapExternalEntity.cacheTTL                = plugin_conf.cacheTTL
   kong.ctx.shared.xmlSoapExternalEntity.xsdApiSchemaInclude     = plugin_conf.xsdApiSchemaInclude
   kong.ctx.shared.xmlSoapExternalEntity.xsdSoapSchemaInclude    = plugin_conf.xsdSoapSchemaInclude
   kong.ctx.shared.xmlSoapExternalEntity.xsdSoap12SchemaInclude  = plugin_conf.xsdSoap12SchemaInclude
@@ -718,7 +718,7 @@ function xmlgeneral.pluginConfigure (configs, pluginType)
           -- and don't create a new table of Pointers cache (like the 1st time: 'pluginConf.XSLTs = {}')
           --    => so it avoids that pending requests crash due to old pointers (that aren't available anymore)
           local pluginConf = kong.xmlSoapSaxonPtrCache.plugins[plugin_id]
-          local timeToRefresh = ngx.now() - config.ExternalEntityLoader_CacheTTL - 1
+          local timeToRefresh = ngx.now() - config.cacheTTL - 1
           
           -- Force a refresh for Pointers cache
           pluginConf.XSLTs[xmlgeneral.xsltBeforeXSD   ].started = timeToRefresh
@@ -856,7 +856,7 @@ function xmlgeneral.XSLTransform_libsaxon(pluginType, pluginId, pluginConf, xslt
   local errFaultCode
   local contentFile
   local soapFaultCode   = xmlgeneral.soapFaultCodeServer
-  local cacheTTL        = pluginConf.ExternalEntityLoader_CacheTTL
+  local cacheTTL        = pluginConf.cacheTTL
   local filePathPrefix  = pluginConf.filePathPrefix
   local verbose         = pluginConf.VerboseRequest or pluginConf.VerboseResponse               
   local xsltParams      = pluginConf.xsltParams
@@ -962,7 +962,7 @@ function xmlgeneral.XSLTransform_libxslt(pluginType, pluginId, pluginConf, xsltB
   local soapFaultCode         = xmlgeneral.soapFaultCodeServer
   local xml_doc               = XMLptrToTransform
   local xml_declaration       = nil
-  local cacheTTL              = pluginConf.ExternalEntityLoader_CacheTTL
+  local cacheTTL              = pluginConf.cacheTTL
   local filePathPrefix        = pluginConf.filePathPrefix
   local verbose               = pluginConf.VerboseRequest or pluginConf.VerboseResponse
   local xsltParams            = pluginConf.xsltParams
@@ -1624,24 +1624,6 @@ function xmlgeneral.loadXMLwithRecursiveImport(xmlOperation, importsAlreadyProce
   return parent_xml_doc, errMessage, importsAlreadyProcessed, depthImportsProcessed
 end
 
-function xmlgeneral.blockingRequest()  
-  local duration = kong.request.get_header("X-Blocking")
-  local math = require("math")
-  if duration then
-    local total = math.ceil(tonumber(duration)/10)
-    for j = 1, total do
-      local url = "http://httpbin.apim.eu/delay/"..10
-      local response_body, response_code, response_headers
-      http.TIMEOUT = 120
-
-      kong.log.notice("**jerome: before blocking request (", j, "/", total, ") with duration: ", duration, "s")
-      response_body, response_code, response_headers = http.request(url)
-      kong.log.notice("**jerome: after blocking request (", j, "/", total, ") with duration: ", duration, "s")
-    end
-    
-  end
-end
-
 -------------------------------
 -- Validate an XML with a WSDL
 -------------------------------
@@ -1664,7 +1646,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
   local schemaLocations     = nil
   local soapFaultCode       = xmlgeneral.soapFaultCodeServer
   local firstSoapFaultCode  = xmlgeneral.soapFaultCodeServer
-  local cacheTTL            = pluginConf.ExternalEntityLoader_CacheTTL
+  local cacheTTL            = pluginConf.cacheTTL
   local filePathPrefix      = pluginConf.filePathPrefix
   local verbose             = pluginConf.VerboseRequest or pluginConf.VerboseResponse
   local forceSchemaLocation = pluginConf.wsdlApiSchemaForceSchemaLocation
@@ -1906,7 +1888,7 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
     
     xmlToValidate_doc, errMessage, isXMLValid, soapFaultCode = xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, child, index, XMLptrToValidate, XMLtoValidate, xsdSchema, nil)
     
-    -- Get the XML document to validate only if the pointer is valid
+    -- Get the XML document to validate (only if the pointer is valid)
     -- and avoid the creation of new XML document pointer for each XSD
     if not XMLptrToValidate and xmlToValidate_doc then
       XMLptrToValidate = xmlToValidate_doc
@@ -1917,19 +1899,14 @@ function xmlgeneral.XMLValidateWithWSDL (pluginType, pluginId, pluginConf, child
 
     -- If there is an error linked with a failure to import or parse XSD definition
     if errMessage and isXMLValid == 0 and not firstErrMsgEntity then
-      --local j, _ = string.find(errMessage, "failed.to.load.external.entity")            
-      --local k, _ = string.find(errMessage, "Failed.to.parse.the.XML.resource")
-      --local l, _ = string.find(errMessage, "Failed.to.locate.a.schema.at.location")            
-      -- If there is an error related to a failure to 'load external entity'
-        firstErrMsgEntity = errMessage
-        firstSoapFaultCode = soapFaultCode
-        kong.log.debug("First error linked with a failure to import or parse XSD definition: ", firstErrMsgEntity, " SoapFaultCode: ", firstSoapFaultCode)        
-      --end
+      firstErrMsgEntity = errMessage
+      firstSoapFaultCode = soapFaultCode
+      kong.log.debug("First error linked with a failure to import or parse XSD definition: ", firstErrMsgEntity, " SoapFaultCode: ", firstSoapFaultCode)        
     end          
     
-    -- If there is a match between the Operation Name of XML and XSD with schema error (in the XML sent by consumer)
+    -- If there is a match between the Operation Name of XML and XSD, but with a schema error (in the XML sent by consumer)
     --  OR
-    -- If there is a match between the Operation Name of XML and XSD without schema error (in the XML sent by consumer)
+    -- If there is a match between the Operation Name of XML and XSD, without a schema error (in the XML sent by consumer)
     if  (isXMLValid > 0 and isXMLValid ~= xmlgeneral.libxmlNoMatchGlobalDecl) or
         (isXMLValid == 0 and not errMessage) then
       kong.log.debug ("Found the right XSD Schema validating the SOAP/XML. ErrorMessage: '", errMessage or "nil", "'")
@@ -1980,7 +1957,7 @@ function xmlgeneral.XMLValidateWithXSD (pluginType, pluginId, pluginConf, childI
   local i                   = 0
   local child               = nil
   local XSDSchema           = nil
-  local cacheTTL            = pluginConf.ExternalEntityLoader_CacheTTL
+  local cacheTTL            = pluginConf.cacheTTL
   local filePathPrefix      = pluginConf.filePathPrefix
   local verbose             = pluginConf.VerboseRequest or pluginConf.VerboseResponse
   
@@ -2292,7 +2269,7 @@ function xmlgeneral.getSOAPActionFromWSDL (pluginId, pluginConf, request_Operati
   local wsdlRequired_Value    = false
   local wsdl2_0_ActionFound   = false
   local rc                    = false
-  local cacheTTL              = pluginConf.ExternalEntityLoader_CacheTTL
+  local cacheTTL              = pluginConf.cacheTTL
   local filePathPrefix        = pluginConf.filePathPrefix
   local WSDL                  = pluginConf.xsdApiSchema
   local verbose               = pluginConf.VerboseRequest or pluginConf.VerboseResponse
@@ -2961,7 +2938,7 @@ function xmlgeneral.RouteByXPath (pluginId, pluginConf, XMLptrToSearch, XMLtoSea
   local document_ptr      = XMLptrToSearch
   local errMessage        = nil
   local ptrsCacheTable    = nil
-  local cacheTTL          = pluginConf.ExternalEntityLoader_CacheTTL
+  local cacheTTL          = pluginConf.cacheTTL
   local XPathRegisterNs   = pluginConf.RouteXPathRegisterNs
   local RouteXPathTargets = pluginConf.RouteXPathTargets
   local verbose           = pluginConf.VerboseRequest or pluginConf.VerboseResponse

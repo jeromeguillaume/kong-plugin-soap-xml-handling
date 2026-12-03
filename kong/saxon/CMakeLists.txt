@@ -8,7 +8,7 @@ find_package(Threads REQUIRED)
 
 list(APPEND CMAKE_PREFIX_PATH "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
-find_package(SaxonCHE 12.10.0 EXACT REQUIRED)
+find_package(SaxonCHE 12.10.1 EXACT REQUIRED)
 
 add_library(libsaxon-4-kong SHARED src/kong-adapter.cpp)
 target_link_libraries(libsaxon-4-kong PRIVATE SaxonCHE::saxonc-he)

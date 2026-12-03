@@ -21,9 +21,7 @@ services:
     - /scen5_0001
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -47,9 +45,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -80,9 +76,7 @@ services:
     - /scen5_0002
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -106,9 +100,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -139,9 +131,7 @@ services:
     - /scen5_0003
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -165,9 +155,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -198,9 +186,7 @@ services:
     - /scen5_0004
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -224,9 +210,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -257,9 +241,7 @@ services:
     - /scen5_0005
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -283,9 +265,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -316,9 +296,7 @@ services:
     - /scen5_0006
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -342,9 +320,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -375,9 +351,7 @@ services:
     - /scen5_0007
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -401,9 +375,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -434,9 +406,7 @@ services:
     - /scen5_0008
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -460,9 +430,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -493,9 +461,7 @@ services:
     - /scen5_0009
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -519,9 +485,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -552,9 +516,7 @@ services:
     - /scen5_0010
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -578,9 +540,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -611,9 +571,7 @@ services:
     - /scen5_0011
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -637,9 +595,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -670,9 +626,7 @@ services:
     - /scen5_0012
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -696,9 +650,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -729,9 +681,7 @@ services:
     - /scen5_0013
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -755,9 +705,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -788,9 +736,7 @@ services:
     - /scen5_0014
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -814,9 +760,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -847,9 +791,7 @@ services:
     - /scen5_0015
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -873,9 +815,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -906,9 +846,7 @@ services:
     - /scen5_0016
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -932,9 +870,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -965,9 +901,7 @@ services:
     - /scen5_0017
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -991,9 +925,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1024,9 +956,7 @@ services:
     - /scen5_0018
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1050,9 +980,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1083,9 +1011,7 @@ services:
     - /scen5_0019
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1109,9 +1035,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1142,9 +1066,7 @@ services:
     - /scen5_0020
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1168,9 +1090,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1201,9 +1121,7 @@ services:
     - /scen5_0021
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1227,9 +1145,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1260,9 +1176,7 @@ services:
     - /scen5_0022
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1286,9 +1200,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1319,9 +1231,7 @@ services:
     - /scen5_0023
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1345,9 +1255,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1378,9 +1286,7 @@ services:
     - /scen5_0024
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1404,9 +1310,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1437,9 +1341,7 @@ services:
     - /scen5_0025
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1463,9 +1365,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1496,9 +1396,7 @@ services:
     - /scen5_0026
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1522,9 +1420,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1555,9 +1451,7 @@ services:
     - /scen5_0027
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1581,9 +1475,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1614,9 +1506,7 @@ services:
     - /scen5_0028
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1640,9 +1530,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1673,9 +1561,7 @@ services:
     - /scen5_0029
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1699,9 +1585,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1732,9 +1616,7 @@ services:
     - /scen5_0030
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1758,9 +1640,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1791,9 +1671,7 @@ services:
     - /scen5_0031
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1817,9 +1695,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1850,9 +1726,7 @@ services:
     - /scen5_0032
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1876,9 +1750,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1909,9 +1781,7 @@ services:
     - /scen5_0033
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1935,9 +1805,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -1968,9 +1836,7 @@ services:
     - /scen5_0034
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -1994,9 +1860,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2027,9 +1891,7 @@ services:
     - /scen5_0035
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2053,9 +1915,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2086,9 +1946,7 @@ services:
     - /scen5_0036
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2112,9 +1970,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2145,9 +2001,7 @@ services:
     - /scen5_0037
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2171,9 +2025,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2204,9 +2056,7 @@ services:
     - /scen5_0038
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2230,9 +2080,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2263,9 +2111,7 @@ services:
     - /scen5_0039
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2289,9 +2135,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2322,9 +2166,7 @@ services:
     - /scen5_0040
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2348,9 +2190,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2381,9 +2221,7 @@ services:
     - /scen5_0041
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2407,9 +2245,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2440,9 +2276,7 @@ services:
     - /scen5_0042
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2466,9 +2300,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2499,9 +2331,7 @@ services:
     - /scen5_0043
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2525,9 +2355,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2558,9 +2386,7 @@ services:
     - /scen5_0044
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2584,9 +2410,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2617,9 +2441,7 @@ services:
     - /scen5_0045
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2643,9 +2465,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2676,9 +2496,7 @@ services:
     - /scen5_0046
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2702,9 +2520,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2735,9 +2551,7 @@ services:
     - /scen5_0047
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2761,9 +2575,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2794,9 +2606,7 @@ services:
     - /scen5_0048
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2820,9 +2630,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2853,9 +2661,7 @@ services:
     - /scen5_0049
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2879,9 +2685,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2912,9 +2716,7 @@ services:
     - /scen5_0050
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2938,9 +2740,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -2971,9 +2771,7 @@ services:
     - /scen5_0051
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -2997,9 +2795,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3030,9 +2826,7 @@ services:
     - /scen5_0052
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3056,9 +2850,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3089,9 +2881,7 @@ services:
     - /scen5_0053
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3115,9 +2905,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3148,9 +2936,7 @@ services:
     - /scen5_0054
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3174,9 +2960,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3207,9 +2991,7 @@ services:
     - /scen5_0055
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3233,9 +3015,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3266,9 +3046,7 @@ services:
     - /scen5_0056
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3292,9 +3070,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3325,9 +3101,7 @@ services:
     - /scen5_0057
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3351,9 +3125,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3384,9 +3156,7 @@ services:
     - /scen5_0058
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3410,9 +3180,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3443,9 +3211,7 @@ services:
     - /scen5_0059
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3469,9 +3235,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3502,9 +3266,7 @@ services:
     - /scen5_0060
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3528,9 +3290,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3561,9 +3321,7 @@ services:
     - /scen5_0061
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3587,9 +3345,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3620,9 +3376,7 @@ services:
     - /scen5_0062
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3646,9 +3400,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3679,9 +3431,7 @@ services:
     - /scen5_0063
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3705,9 +3455,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3738,9 +3486,7 @@ services:
     - /scen5_0064
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3764,9 +3510,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3797,9 +3541,7 @@ services:
     - /scen5_0065
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3823,9 +3565,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3856,9 +3596,7 @@ services:
     - /scen5_0066
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3882,9 +3620,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3915,9 +3651,7 @@ services:
     - /scen5_0067
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -3941,9 +3675,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -3974,9 +3706,7 @@ services:
     - /scen5_0068
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4000,9 +3730,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4033,9 +3761,7 @@ services:
     - /scen5_0069
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4059,9 +3785,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4092,9 +3816,7 @@ services:
     - /scen5_0070
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4118,9 +3840,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4151,9 +3871,7 @@ services:
     - /scen5_0071
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4177,9 +3895,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4210,9 +3926,7 @@ services:
     - /scen5_0072
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4236,9 +3950,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4269,9 +3981,7 @@ services:
     - /scen5_0073
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4295,9 +4005,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4328,9 +4036,7 @@ services:
     - /scen5_0074
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4354,9 +4060,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4387,9 +4091,7 @@ services:
     - /scen5_0075
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4413,9 +4115,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4446,9 +4146,7 @@ services:
     - /scen5_0076
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4472,9 +4170,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4505,9 +4201,7 @@ services:
     - /scen5_0077
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4531,9 +4225,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4564,9 +4256,7 @@ services:
     - /scen5_0078
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4590,9 +4280,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4623,9 +4311,7 @@ services:
     - /scen5_0079
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4649,9 +4335,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4682,9 +4366,7 @@ services:
     - /scen5_0080
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4708,9 +4390,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4741,9 +4421,7 @@ services:
     - /scen5_0081
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4767,9 +4445,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4800,9 +4476,7 @@ services:
     - /scen5_0082
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4826,9 +4500,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4859,9 +4531,7 @@ services:
     - /scen5_0083
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4885,9 +4555,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4918,9 +4586,7 @@ services:
     - /scen5_0084
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -4944,9 +4610,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -4977,9 +4641,7 @@ services:
     - /scen5_0085
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5003,9 +4665,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5036,9 +4696,7 @@ services:
     - /scen5_0086
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5062,9 +4720,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5095,9 +4751,7 @@ services:
     - /scen5_0087
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5121,9 +4775,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5154,9 +4806,7 @@ services:
     - /scen5_0088
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5180,9 +4830,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5213,9 +4861,7 @@ services:
     - /scen5_0089
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5239,9 +4885,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5272,9 +4916,7 @@ services:
     - /scen5_0090
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5298,9 +4940,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5331,9 +4971,7 @@ services:
     - /scen5_0091
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5357,9 +4995,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5390,9 +5026,7 @@ services:
     - /scen5_0092
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5416,9 +5050,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5449,9 +5081,7 @@ services:
     - /scen5_0093
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5475,9 +5105,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5508,9 +5136,7 @@ services:
     - /scen5_0094
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5534,9 +5160,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5567,9 +5191,7 @@ services:
     - /scen5_0095
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5593,9 +5215,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5626,9 +5246,7 @@ services:
     - /scen5_0096
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5652,9 +5270,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5685,9 +5301,7 @@ services:
     - /scen5_0097
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5711,9 +5325,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5744,9 +5356,7 @@ services:
     - /scen5_0098
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5770,9 +5380,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}
@@ -5803,9 +5411,7 @@ services:
     - /scen5_0099
     plugins:
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         RouteXPathTargets:
         - URL: http://calculator2-endurance/ws
           XPath: /soap:Envelope/soap:Body/*[local-name() = 'Add']/*[local-name()='intA']
@@ -5829,9 +5435,7 @@ services:
       - http
       - https
     - config:
-        ExternalEntityLoader_Async: false
-        ExternalEntityLoader_CacheTTL: 3600
-        ExternalEntityLoader_Timeout: 1
+        cacheTTL: 3600
         VerboseResponse: true
         xsdApiSchema: /kong-plugin/spec/fixtures/calculator/2_6_WSDL11_soap12_KongResult.wsdl
         xsdApiSchemaInclude: {}

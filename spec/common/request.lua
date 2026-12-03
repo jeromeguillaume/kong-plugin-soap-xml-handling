@@ -2390,7 +2390,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculator_wsdl_no_import_mutliple_xsd_add_in_xsd1_ok,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 15,
+			cacheTTL = 15,
 			xsdApiSchema = request_common.calculatorWSDL_no_import_multiple_xsd_ok
 		}
 	}
@@ -2404,7 +2404,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculator_wsdl_no_import_mutliple_xsd_subtract_in_xsd2_ok,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 15,
+			cacheTTL = 15,
 			xsdApiSchema = request_common.calculatorWSDL_no_import_multiple_xsd_ok
 		}
 	}
@@ -2418,7 +2418,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculator_wsdl_no_import_mutliple_xsd_power_not_defined_in_xsds_ko,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 15,
+			cacheTTL = 15,
 			xsdApiSchema = request_common.calculatorWSDL_no_import_multiple_xsd_ok
 		}
 	}
@@ -2432,7 +2432,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculator_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_Multiply_in_XSD3_with_verbose_ok,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 15,
+			cacheTTL = 15,
 			xsdApiSchema = request_common.calculatorWSDL_req_res_multiple_imports_Ok,
 			xsdApiSchemaInclude = {
 				["http://localhost:9000/tempuri.org.req.res.add.xsd"] = request_common.calculator_Request_Response_Add_XSD_VALIDATION,
@@ -2451,7 +2451,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculatorWSDL_with_multiple_XSD_with_specific_intB_parameter_name_with_verbose_ko,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 15,
+			cacheTTL = 15,
 			xsdApiSchema = request_common.calculatorWSDL_no_import_multiple_xsd_with_specific_intB_parameter_name_ko,
 		}
 	}
@@ -2465,7 +2465,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculator_wsdl_v2_no_import_wsdl_defaultNS_xsd_schema_ok,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 15,
+			cacheTTL = 15,
 			xsdApiSchema = request_common.calculatorWSDL_v2_no_import_wsdl_defaultNS_xsd_schema_ok
 		}
 	}
@@ -2479,7 +2479,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculatorWSDL_v2_no_import_wsdl2_description_xsd_defaultNS_ok,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 15,
+			cacheTTL = 15,
 			xsdApiSchema = request_common.calculatorWSDL_v2_no_import_wsdl2_description_xsd_defaultNS_ok
 		}
 	}
@@ -2512,7 +2512,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = productsXSD_large_body_16k_with_verbose_ok_route,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 3600,
+			cacheTTL = 3600,
 			xsdApiSchema = request_common.productsXSD,
 		}
 	}
@@ -2526,7 +2526,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculatorWSDL_with_ForceSchemaLocation_with_verbose_ok,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 3600,
+			cacheTTL = 3600,
 			wsdlApiSchemaForceSchemaLocation = true,
 			xsdApiSchema = request_common.calculatorWSDL_Request_Response_imports_without_schemaLocation_ok,
 			xsltTransformAfter = request_common.calculatorXSLT_remove_ns_param_calc_parameters
@@ -2542,7 +2542,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculatorWSDL_with_ForceSchemaLocation_with_verbose_XSD_in_config_with_verbose_ok,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 3600,
+			cacheTTL = 3600,
 			wsdlApiSchemaForceSchemaLocation = true,
 			xsdApiSchema = request_common.calculatorWSDL_Request_Response_imports_without_schemaLocation_ok,
 			xsltTransformAfter = request_common.calculatorXSLT_remove_ns_param_calc_parameters,
@@ -2560,7 +2560,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculatorWSDL_with_ForceSchemaLocation_with_verbose_Invalid_XSD_in_config_with_verbose_ko,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 3600,
+			cacheTTL = 3600,
 			wsdlApiSchemaForceSchemaLocation = true,
 			xsdApiSchema = request_common.calculatorWSDL_Request_Response_imports_without_schemaLocation_ok,
 			xsdApiSchemaInclude = {
@@ -2578,7 +2578,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculatorWSDL_with_ForceSchemaLocation_some_XSDs_are_not_included_in_WSDL_with_verbose_ko,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 3600,
+			cacheTTL = 3600,
 			wsdlApiSchemaForceSchemaLocation = true,
 			xsdApiSchema = request_common.calculatorWSDL_Request_Response_imports_without_schemaLocation_XSDs_not_included_in_WSDL_ko
 		}
@@ -2593,7 +2593,7 @@ function request_common.lazy_setup (PLUGIN_NAME, blue_print, xsltLibrary)
 		route = calculatorWSDL_XSD_Validation_for_SOAP_11_and_API_with_Commented_Schema_with_verbose_ok,
 		config = {
 			VerboseRequest = true,
-			ExternalEntityLoader_CacheTTL = 3600,
+			cacheTTL = 3600,
 			xsdApiSchema = request_common.commentForEmptyXSD,
 			xsdSoapSchema = request_common.commentForEmptyXSD,
 			xsdSoap12Schema = request_common.commentForEmptyXSD
