@@ -51,16 +51,16 @@ for _, strategy in helpers.all_strategies() do
           path = "/ws",
         })
 
-        local calculator_with_multiple_XSD_imported_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok = blue_print.routes:insert{
+        local calculator_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok = blue_print.routes:insert{
           service = calculator_service,
           paths = { "/calculatorWSDL_with_multiple_XSD_imported_no_download_ok" }
           }
         blue_print.plugins:insert {
           name = PLUGIN_NAME,
-          route = calculator_with_multiple_XSD_imported_no_download_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
+          route = calculator_with_multiple_XSD_imported_Add_in_XSD1_Subtract_in_XSD2_with_verbose_ok,
           config = {
             VerboseRequest = true,
-            ExternalEntityLoader_CacheTTL = 15,
+            cacheTTL = 15,
             xsdApiSchema = request_common.calculatorWSDL_req_res_multiple_imports_Ok,
             xsdApiSchemaInclude = {
               ["http://localhost:9000/tempuri.org.req.res.add.xsd"] = request_common.calculator_Request_Response_Add_XSD_VALIDATION,
@@ -83,7 +83,7 @@ for _, strategy in helpers.all_strategies() do
 					helpers.stop_kong(nil, true)
 			end)
       
-      it("2|WSDL Validation with XSD imported no download - STREAM_LISTEN is enabled - Ok", function()
+      it("2|WSDL Validation with XSD imported - STREAM_LISTEN is enabled - Ok", function()
 				-- invoke a test request
         local r = client:post("/calculatorWSDL_with_multiple_XSD_imported_no_download_ok", {
           headers = {

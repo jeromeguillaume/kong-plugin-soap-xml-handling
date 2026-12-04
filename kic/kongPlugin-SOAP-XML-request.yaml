@@ -6,9 +6,7 @@ metadata:
     kubernetes.io/ingress.class: kong
 plugin: soap-xml-request-handling
 config:
-  ExternalEntityLoader_Async: false
-  ExternalEntityLoader_CacheTTL: 3600
-  ExternalEntityLoader_Timeout: 1
+  cacheTTL: 3600
   RouteToPath: null
   RouteXPath: null
   RouteXPathCondition: null

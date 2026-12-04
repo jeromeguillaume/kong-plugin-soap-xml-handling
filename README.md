@@ -24,7 +24,7 @@ The plugins handle the SOAP/XML **Request** and/or the SOAP/XML **Response** in 
 Each handling is optional
 
 ![Alt text](https://raw.githubusercontent.com/jeromeguillaume/kong-plugin-soap-xml-handling/main/images/Pipeline-Kong-soap-xml-handling.jpeg?raw=true "Kong - SOAP/XML execution pipeline")
-![Alt text](https://raw.githubusercontent.com/jeromeguillaume/kong-plugin-soap-xml-handling/main/images/Kong-Manager.jpeg?raw=true "Kong - Manager")
+![Alt text](https://raw.githubusercontent.com/jeromeguillaume/kong-plugin-soap-xml-handling/main/images/Konnect-API-Manager.jpeg?raw=true "Konnect - API Manager")
 
 ---
 
@@ -51,9 +51,8 @@ Each handling is optional
 7. [Miscellaneous examples](#Miscellaneous_examples)
     1. [Example (A): Response | Use a SOAP/XML WebService with gzip](#Miscellaneous_example_A)
     2. [Example (B): Request | Use a WSDL definition, which imports XSD schemas from external entity FILE](#Miscellaneous_example_B)
-    3. [Example (C1): Request | Use a WSDL definition, which imports an XSD schema from the plugin configuration](#Miscellaneous_example_C1)
-    4. [Example (C2): Request | Use a WSDL definition, which imports an XSD schema from the plugin configuration for KIC](#Miscellaneous_example_C2)
-    5. [Example (D): Request | Use a WSDL definition, which imports an XSD schema from an external entity URL](#Miscellaneous_example_D)
+    3. [Example (C): Request | Use a WSDL definition, which imports an XSD schema from the plugin configuration](#Miscellaneous_example_C)
+    4. [Example (D): Request | Use a WSDL definition, which imports an XSD schema from the plugin configuration for KIC](#Miscellaneous_example_D)
     6. [Example (E): Request | Use a WSDL definition, which imports XSD schemas without schemaLocation](#Miscellaneous_example_E)
     7. [Example (F): Request | Use a WSDL definition, which imports other WSDL definitions with location atrribute](#Miscellaneous_example_F)
     7. [Example (G): Request and Response | XSLT 3.0 for JSON<->XML transformation with the saxon library](#Miscellaneous_example_G)
@@ -74,11 +73,10 @@ Each handling is optional
 
 2) Importing WSDL descriptions or XSD schemas:
     - When importing WSDL descriptions (by using `<wsdl:import>` tag), enable `wsdlApiRecursiveWsdlImport`
-    - When importing XSD schemas in WSDL/XSD (by using `<xsd:import>` tag), it is recommended to configure the plugins preferably in this order:
+    - When importing WSDL descriptions (by using `<wsdl:import>` tag) without `schemaLocation` atrribute, enable `wsdlApiSchemaForceSchemaLocation`
+    - When importing WSDL/XSD schemas (by using `<import>` tag), it is recommended to configure the plugins preferably in this order:
       1) Put the content in a file (in case of high number of `soap-xml-handling` plugins) in `config.xsdSoapSchemaInclude`, `config.xsdSoap12SchemaInclude` and `config.xsdApiSchemaInclude`
       2) Put the raw content in `config.xsdSoapSchemaInclude`, `config.xsdSoap12SchemaInclude` and `config.xsdApiSchemaInclude`
-      3) Really download the content (with http(s) protocol): Synchronous or Asynchronous. For Asynchronous (only), there is a prefetch WSDL/XSD validation for forcing the download of ìmported XSD ahead of the 1st request
-      - If the WSDL uses `<xsd:import>` tag without `schemaLocation` atrribute, enable `wsdlApiSchemaForceSchemaLocation`
 
 3) For simultaneous access to SOAP 1.1 and 1.2 to the same route:
     - `WSDL/XSD VALIDATION`:
@@ -102,7 +100,7 @@ In the event the request body size is reached:
     - A warning is raised by kong (see log), for instance: `a client request body is buffered to a temporary file /usr/local/kong/client_body_temp/0000000001`
     - Despite this warning the Request plugin reads the file content (by using a blocking I/O) and the regular process is achieved. The kong latency is increased due to I/O disk and it can impact other requests
 
-7) It's recommended to enable `ignoreProcessIfServiceHttpError`: in case of the Backend Service returns an HTTP error (i.e: an HTTP code other than 200) the Response plugin ignores the SOAP/XML process and returns a generic SOAP Fault message
+7) It's recommended to enable `ignoreProcessIfServiceHttpError`: in case of the Backend Service returns an HTTP error (i.e: an HTTP code other than 200) the Response plugin directly returns a generic SOAP Fault message and ignores the SOAP/XML process (that can hide/transform the real error of Backend service)
 
 8) Pay attention to [Known Limitations](#known-limitations)
 
@@ -110,57 +108,38 @@ In the event the request body size is reached:
 
 ## Information
 ### XML Definitions in files
-The XML definitions (for `WSDL/XSD VALIDATION` and `XSLT TRANSFORMATION`) can be put on the Kong Gateway file system rather using a raw definition. 
+The XML definitions (for `WSDL/XSD VALIDATION` and `XSLT TRANSFORMATION`) can be put on the Kong Gateway file system or using a raw definition in the plugin configuration.
 Example for `config.xsdApiSchema`:
   - File WSDL definition: `/usr/local/apiclient.wsdl`
     - The file name must not include space or tabulation
+    - The user is in charge of putting the XML definition files on the Kong Gateway file system
   - Raw WSDL definition: `<wsdl:definitions> ... </wsdl:definitions>`
 
-The user is in charge of putting the XML definition files on the Kong Gateway file system.
+### WSDL and XSD Import / External entities
+WSDL and XSD definitions can import other schemas by using `<import>` tag and `location` (WSDL) & `schemaLocation` (XSD) attributes:
+  - WSDL:
+    - Example: `<wsdl:import location="calculator_BIND.wsdl" namespace="http://tempuri.org/bind"/>`
+    - In the event the `schemaLocation` attribute is not defined in the `<import>` tag, the `wsdlApiSchemaForceSchemaLocation` can be enabled to automatically add the `schemaLocation` in <import> tag
+    - The WSDL schema import is delivered by the plugin itself
+  - XSD:
+    - URL example: `<import schemaLocation ="https://client.net/FaultMessage.xsd"/>`
+    - File example: `<import schemaLocation ="/usr/local/FaultMessage.xsd"/>`
+    - The XSD schema import is natively delivered by the `libxml2` - External entities
 
-### XSD Schema Import / External entities
-WSDL and XSD definitions can import other XSD schemas by using `<xsd:import>` tag and `schemaLocation` attribute:
-  - URL (`http(s)://`), example: `<import schemaLocation ="https://client.net/FaultMessage.xsd"/>`
-  - File, example: `<import schemaLocation ="/usr/local/FaultMessage.xsd"/>`
-    - The file name must not include space or tabulation
-
-The XSD schema import is delivered by the `libxml2` - External entities.
-
-In the event the `schemaLocation` attribute is nof defined in the `<import>` tag, the `wsdlApiSchemaForceSchemaLocation` can be enabled to automatically add the `schemaLocation` in <import> tag.
-
-The plugins manage both types of import:
-  - URL (`http(s)://`): the plugins synchronously or asynchronously download the XSD schema
-  - File: the plugins read the XSD schema from the Kong Gateway file system
+The import is processed in this way:
+  - Read the WSDL/XSD definition from the Kong Gateway file system (related to the `config.filePathPrefix`)
     - An absolute path can be used (like: `/usr/local/apiclient.wsdl`) and `config.filePathPrefix` is ignored
     - A relative path can be used (like: `../../apiclient.wsdl`) related to the `config.filePathPrefix`
-  - **Even for URL or File import, the content of External Entities can be stored in the plugin configuration**. See just below
-
-The XSD schema External entity is processed in this order:
-  1) Get the raw schema from the plugin configuration (defined in `config.xsdSoapSchemaInclude` or `config.xsdSoap12SchemaInclude` or `config.xsdApiSchemaInclude`)
-  2) Read the schema from the Kong Gateway file system (related to the `config.filePathPrefix`)
-  3) Synchronously or Asynchronously download the external Entity URL (related to the `config.ExternalEntityLoader_Async`)
-
-### WSDL Import
-WSDL definitions can import other WSDL definitions by using `<wsdl:import>` tag and `location` attribute. By enabling `config.wsdlApiRecursiveWsdlImport` the plugins recursively import the WSDL dependencies and merge all of them in a new main WSDL
-
-Example: `<wsdl:import location="calculator_BIND.wsdl" namespace="http://tempuri.org/bind"/>`
-
-The WSDL schema import is delivered by the plugin itself.
-
-The WSDL import is processed in this order:
-  1) Get the WSDL raw content from the plugin configuration (defined in `config.xsdApiSchemaInclude`)
-  2) Read the WSDL definition from the Kong Gateway file system (related to the `config.filePathPrefix`)
-  - There is no support for http(s) download
+    - The file name must not include space or tabulation
+  - Get the WSDL/XSD raw content from the plugin configuration (defined in `config.xsdSoapSchemaInclude` or `config.xsdSoap12SchemaInclude` or `config.xsdApiSchemaInclude`)
+    - `config.*SchemaInclude` can reference a file definition
+  - There is no support for dynamic http(s) download
 
 ### Caching
 - The plugins compile/parse the `WSDL`/`SOAPAction`/`XSD`/`XSLT` (`customFaultXslt` included) definitions and keep them in a `kong_db_cache` memory cache for improving performance:
   - When the TTL is reached, the plugins compile/parse the definitions once more
   - When the plugin configuration is changed, all the caches are invalidated and the plugins compile/parse the definitions once more (even if there is a change in only one plugin)
-- What's the behavior of plugins in the event of a compilation error (for instance due to an incorrect definition, e.g. missing a leading "<"):
-  - `WSDL`/`XSD`: in case of error  the plugins compile/parse the definition again on each call
-  - `XSLT`: the error message is kept in the cache
-  - The difference in behavior (`WSDL`/`XSD` vs `XSLT`) comes from the external entities URL that can be downloaded without any guarantee of the result (and the download of external entities URL is only provided for `WSDL`/`XSD`)
-- The caching is not compatible with Asynchronous download of External Entities URL (`config.ExternalEntityLoader_Async`=`true`)
+- In the event of a compilation error (for instance due to an incorrect definition, e.g. missing a leading "<") the error message is kept in the cache without re-compile the definition
 
 ### Error management
 In case of misconfiguration or error from the Backend Service, the Plugins send to the Consumer a SOAP Fault (`HTTP 500 Internal Server Error`). The SOAP Version is first detected by analyzing the `Content-Type` request header, then potentially changed when SOAP envelope is parsed. The SOAP Fault follows the W3C specification:
@@ -186,9 +165,7 @@ The defaut HTTP code `HTTP 500 Internal Server Error` can be customized with `cu
 |:------------------------------|:----------------|:-----------------------------------------------------------|
 |config.customFaultCode|N/A|HTTP status code returned in case of a SOAP Fault or an error|
 |config.customFaultXslt|N/A|`XSLT` definition to customize the SOAP Fault or the error. It can be a raw definition or a file name containing the definition|
-|config.ExternalEntityLoader_Async|`false`|Asynchronously download the XSD schema from an external entity (i.e.: http(s)://). It executes a WSDL/XSD validation prefetch on the `configure` phase (for downloading the ìmported XSD ahead of the 1st request)|
-|config.ExternalEntityLoader_CacheTTL|`3600`|Keep the XSD schema in Kong memory cache during the time specified (in second). It applies for synchronous and asynchronous XSD download. Plus, keep in `kong_db_cache` memory cache the compilation and parsing of `WSDL`/`SOAPAction`/`XSD`/`XSLT`/`RouteByXPath` definitions during the time specified|
-|config.ExternalEntityLoader_Timeout|`1`|Timeout in second for XSD schema downloading. It applies for synchronous and asynchronous XSD download|
+|config.cacheTTL|`3600`|Keep in `kong_db_cache` memory cache the compilation and parsing of `WSDL`/`SOAPAction`/`XSD`/`XSLT`/`RouteByXPath` definitions during the time specified|
 |config.filePathPrefix|N/A|File Path Prefix of external entity files and XML definition files. It works for `WSDL/XSD VALIDATION` and `XSLT TRANSFORMATION` (`customFaultXslt` included). The `filePathPrefix` is ignored if the file name starts by a `/`|
 |config.ignoreProcessIfServiceHttpError|`false`|`soap-xml-response-handling` only: ignore the plugin process if the Backend Service returns an HTTP Error (i.e: an HTTP code other than 200) and returns a generic SOAP Fault|
 |config.RouteXPathTargets|N/A|Array of targets for routing by XPath. The plugin executes all the XPath expressions until the condition is satisfied. If no condition is satisfied the plugin keeps the original Route without error|
@@ -202,9 +179,9 @@ The defaut HTTP code `HTTP 500 Internal Server Error` can be customized with `cu
 |config.wsdlApiRecursiveWsdlImport|`false`|Recursively import the WSDL dependencies in relation with `<wsdl:import>` tag|
 |config.wsdlApiSchemaForceSchemaLocation|`false`|Force the injection of `schemaLocation` attribute in `<import>` tag defined in WSDL definition. And automatically put the related XSD definition in `xsdApiSchemaInclude` if it's not already included. This is required by `libxml2` because it only supports `schemaLocation` to get the imported XSD|
 |config.xsdApiSchema|N/A|WSDL/XSD schema used by `WSDL/XSD VALIDATION` for the Web Service tags. It can be a raw definition or a file name containing the definition. Use `<!-- -->` value (an XML comment) or no value for disabling the validation|
-|config.xsdApiSchemaInclude|N/A|XSD or WSDL content included in the plugin configuration. It's related to `xsdApiSchema`. It avoids downloading content from external entity (i.e.: http(s)://). The include has priority over the download from external entity. It can be a raw definition or a file name containing the definition|
+|config.xsdApiSchemaInclude|N/A|XSD or WSDL content included in the plugin configuration. It's related to `xsdApiSchema`. It can be a raw definition or a file name containing the definition|
 |config.xsdSoapSchema|Pre-defined with `SOAP` 1.1|WSDL/XSD schema used by `WSDL/XSD VALIDATION` for the SOAP 1.1 tags: `<soap:Envelope>`, `<soap:Header>`, `<soap:Body>`. It can be a raw definition or a file name containing the definition. Use `<!-- -->` value (an XML comment) for disabling the validation|
-|config.xsdSoapSchemaInclude|N/A|XSD content for SOAP 1.1 included in the plugin configuration. It's related to `xsdSoapSchema`. It avoids downloading content from external entity (i.e.: http(s)://). The include has priority over the download from external entity. It can be a raw definition or a file name containing the definition|
+|config.xsdSoapSchemaInclude|N/A|XSD content for SOAP 1.1 included in the plugin configuration. It's related to `xsdSoapSchema`. It can be a raw definition or a file name containing the definition|
 |config.xsdSoap12Schema|N/A|For SOAP 1.2. See `xsdSoapSchema` description|
 |config.xsdSoap12SchemaInclude|N/A|For SOAP 1.2. See `xsdSoapSchemaInclude` description|
 |config.xsltLibrary|`libxslt`|Library name for `XSLT TRANSFORMATION`. Select `saxon` for supporting XSLT 2.0 or 3.0
@@ -788,10 +765,10 @@ The expected result is:
 ...
 ```
 
-<a id="Miscellaneous_example_C1"></a>
+<a id="Miscellaneous_example_C"></a>
 
-### Example (C1): Request | `WSDL VALIDATION`: use a WSDL definition, which imports an XSD schema from the plugin configuration (no download)
-Call incorrectly `calculator` and detect issue in the Request with a WSDL definition. The XSD schema content is configured in the plugin itself and it isn't downloaded from an external entity. 
+### Example (C): Request | `WSDL VALIDATION`: use a WSDL definition, which imports an XSD schema from the plugin configuration
+Call incorrectly `calculator` and detect issue in the Request with a WSDL definition. The XSD schema content is configured in the plugin itself. 
 1) 'Reset' the configuration of `calculator`: remove the `soap-xml-request-handling` and `soap-xml-response-handling` plugins 
 
 2) Add `soap-xml-request-handling` plugin to `calculator` and configure the plugin with:
@@ -843,9 +820,9 @@ Call incorrectly `calculator` and detect issue in the Request with a WSDL defini
 
 3) Call the `calculator` through the Kong Gateway Route. Use command defined at step #4 of Example (B)
 
-<a id="Miscellaneous_example_C2"></a>
+<a id="Miscellaneous_example_D"></a>
 
-### Example (C2): Request | `WSDL VALIDATION`: use a WSDL definition, which imports an XSD schema from the plugin configuration (no download) for Kong Ingress Controller (KIC)
+### Example (D): Request | `WSDL VALIDATION`: use a WSDL definition, which imports an XSD schema from the plugin configuration for Kong Ingress Controller (KIC)
 1) If it’s not done yet, create the Kubernetes External Service and the related Ingress kind (see topic: `How to configure and test calculator Web Service in Kong Ingress Controller (KIC)`)
 2) Create the Kubernetes `KongPlugin` of `soap-xml-request-handling`. The yaml file ([kic/kongPlugin-SOAP-XML-request.yaml](kic/kongPlugin-SOAP-XML-request.yaml)) is already configured in regards of `example #10-a`: `wsdl` in `xsdApiSchema` and `XSD` import in `xsdApiSchemaInclude`
 ```sh
@@ -856,107 +833,6 @@ kubectl apply -f kic/kongPlugin-SOAP-XML-request.yaml
 kubectl annotate ingress calculator-ingress konghq.com/plugins=calculator-soap-xml-request-handling
 ```
 4) Call the `calculator` through the Kong Ingress. Use command defined at step #4 of Example (B). Replace `localhost:8000` by the `hostname:port` of the Kong gateway in Kurbenetes
-
-<a id="Miscellaneous_example_D"></a>
-
-### Example (D): Request | `WSDL VALIDATION`: use a WSDL definition, which imports an XSD schema from an external entity URL (i.e.: http(s)://)
-Correctly call `calculator` and detect issue in the Request with a WSDL definition. The XSD schema content is not configured in the plugin itself but it's downloaded from an external entity. 
-In this example we use the Kong Gateway itself to serve the XSD schema (through the WSDL definition), see the import in `wsdl`
-```xml
-<xsd:import namespace="http://tempuri.org/" schemaLocation="http://localhost:8000/tempuri.org.request-response.xsd"/>
-```
-
-1) Create a Kong Route named `tempuri.org.request-response.xsd` with the `path` value `/tempuri.org.request-response.xsd`
-
-2) Add `Request Termination` plugin to this Route and configure the plugin with:
-- `body` property with this `XSD` value:
-```xml
-<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:element name="Add" type="tem:AddType" xmlns:tem="http://tempuri.org/"/>
-  <xs:complexType name="AddType">
-    <xs:sequence>
-      <xs:element type="xs:integer" name="intA" minOccurs="1"/>
-      <xs:element type="xs:integer" name="intB" minOccurs="1"/>
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="AddResponse" type="tem:AddResponseType" xmlns:tem="http://tempuri.org/"/>
-  <xs:complexType name="AddResponseType">
-    <xs:sequence>
-      <xs:element type="xs:string" name="AddResult"/>
-    </xs:sequence>
-  </xs:complexType>
-</xs:schema>
-```
-- `content_type` property with the value `text/xml`
-- `status_code` property with the value `200`
-
-3) 'Reset' the configuration of `calculator`: remove the `soap-xml-request-handling` and `soap-xml-response-handling` plugins 
-
-4) Add `soap-xml-request-handling` plugin to `calculator` and configure the plugin with:
-- `ExternalEntityLoader_CacheTTL` property with the value `3600` seconds
-- `VerboseRequest` enabled
-- `xsdApiSchema` property with this `WSDL` value:
-```xml
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
-                  xmlns:tns="http://tempuri.org/"
-                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
-                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-                  name="Tempuri.org"
-                  targetNamespace="http://tempuri.org/">
-  <wsdl:documentation>Tempuri.org - Add and Subtract calculation
-  </wsdl:documentation>
-  <wsdl:types>
-    <!-- XSD schema for the Request and the Response -->
-      <xsd:schema
-        xmlns:tns="http://schemas.xmlsoap.org/soap/envelope/"
-        targetNamespace="http://schemas.xmlsoap.org/soap/envelope/"
-        attributeFormDefault="qualified"
-        elementFormDefault="qualified">
-      <xsd:import namespace="http://tempuri.org/" schemaLocation="http://localhost:8000/tempuri.org.request-response.xsd"/>
-    </xsd:schema>
-  </wsdl:types>
-</wsdl:definitions>
-```
-
-5) check prerequisite: **have at least 2 Nginx worker processes** because the External Entity loader uses the `socket.http` library which is a blocking library.
-```
-KONG_NGINX_WORKER_PROCESSES=2
-```
-Note: 
-  - The non-blocking `resty.http` library cannot be used because it raises a conflict issue with `libxml2`: `attempt to yield across C-call boundary` 
-  - To avoid this limitation please enable the experimental `ExternalEntityLoader_Async` property (which uses `resty.http`) or use `config.xsdApiSchemaInclude` and `config.xsdSoapSchemaInclude` and `config.xsdSoap12SchemaInclude`
-
-6) Call the `calculator` through the Kong Gateway Route
-```
-http POST http://localhost:8000/calculator \
-Content-Type:'text/xml; charset=utf-8' \
---raw '<?xml version="1.0" encoding="utf-8"?>
-<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
-  <soap:Body>
-    <Add xmlns="http://tempuri.org/">
-      <intA>5</intA>
-      <intB>7</intB>
-    </Add>
-  </soap:Body>
-</soap:Envelope>'
-```
-
-The expected result is: 
-```xml
-...
-<AddResult>12</AddResult>
-...
-```
-Use previous command defined, **remove ```<intA>5</intA>```** => there is an error because the ```<intA>``` tag has the ```minOccurs="1"``` XSD property and Kong says: 
-```xml
-HTTP/1.1 500 Internal Server Error
-...
-<faultstring>Request processing - XSD validation failed</faultstring>
-<detail>
-   <errorMessage>Error Node: intB, Error code: 1871, Line: 5, Message: Element '{http://tempuri.org/}intB': This element is not expected. Expected is ( {http://tempuri.org/}intA ). </errorMessage>
-<detail/>
-```
 
 <a id="Miscellaneous_example_E"></a>
 
@@ -1537,24 +1413,19 @@ The Load testing benchmark is performed with K6. See [LOADTESTING.md](LOADTESTIN
 - No HTTP/2 restriction for Kong Gateway version v3.9 or higher
 2) The `WSDL VALIDATION` has following limitations:
 - The validation is provided by `libxml2` library that supports XML and XSD but it doesn't natively support WSDL. So, some specific WSDL elements are not supported by the plugin. For instance the [`include`](https://www.w3.org/TR/2007/REC-wsdl20-20070626/#includes) WSDL 2.0 element (offering a way to modularize the WSDL 2.0 description) is not supported
-3) The `WSDL/XSD VALIDATION` has following limitations:
-- If the WSDL/XSD schema imports an XSD from external entity, it uses a callback function (i.e. `libxml2ex.xmlMyExternalEntityLoader` called by `libxml2`). As it's a non-yield function it must use the `socket.http` (blocking library). To avoid this limitation please:
-  - Use `config.xsdApiSchemaInclude`, `config.xsdSoapSchemaInclude` and `config.xsdSoap12SchemaInclude` **or**
-  - Have at least 2 Nginx worker processes **or**
-  - Enable the experimental `ExternalEntityLoader_Async` property (which uses `resty.http`)
-- The Asynchronous download of the XSD schemas (with `config.ExternalEntityLoader_Async`) uses a LRU cache (Least Recently Used) for storing the content of XSD schema. The default size is `2000` entries. When the limit has been reached there is a warning message in the Kong log
-4) `XSLT TRANSFORMATION` can be simultaneously applied for SOAP 1.1 or SOAP 1.2 if there is no specific reference to the `<soap:Envelope>` and `<soap:Body>` (or `<soap12:Envelope>` and `<soap12:Body>`). In the event those tags are used, please create one Kong route per SOAP version
-5) `XSLT TRANSFORMATION` only for `saxon` library: when two (or more) `configure` phases are triggered (due to a plugin configuration change), an error message could be sent to the Client (`Invalid Pointers Cache Table`) for pending request(s). **It only concerns plugins, configured with XSLT saxon, that have been deleted**. It's related to the XSLT definitions (that are compiled/parsed and kept in memory) that are freed at the 2nd `configure` phase. It is recommended to:
+- If the WSDL/XSD schema imports an XSD from external entity (i.e. `http(s)://` URL), it uses a callback function (i.e. `xmlExternalEntityLoader` called by `libxml2`). The URL content can't be automatically downloaded with the non-blocking `resty.http`; indeed `xmlExternalEntityLoader` is a non-yield function raising this conflict: `libxml2`: `attempt to yield across C-call boundary`. Consequently the XSD content must be declared in the plugin configuration as explained in the Recommendation topic.
+3) `XSLT TRANSFORMATION` can be simultaneously applied for SOAP 1.1 or SOAP 1.2 if there is no specific reference to the `<soap:Envelope>` and `<soap:Body>` (or `<soap12:Envelope>` and `<soap12:Body>`). In the event those tags are used, please create one Kong route per SOAP version
+4) `XSLT TRANSFORMATION` only for `saxon` library: when two (or more) `configure` phases are triggered (due to a plugin configuration change), an error message could be sent to the Client (`Invalid Pointers Cache Table`) for pending request(s). **It only concerns plugins, configured with XSLT saxon, that have been deleted**. It's related to the XSLT definitions (that are compiled/parsed and kept in memory) that are freed at the 2nd `configure` phase. It is recommended to:
     - Have at least one SOAP/XML plugin for freeing the memory at the 2nd `configure` phase
     - Not change the plugin configuration too frequently. In other words, and to avoid error, the 2nd `configure` phase should occur after the end of the maximum timeout of the GW service using the removed `soap-xml-handling` plugin
-6) The `soap-xml-response-handling` and `Forward Proxy Advanced` plugins cannot be used simultaneously on the same service or route. It's related to the nature of `Forward Proxy Advanced` plugin that overwrites the normal behavior to send the upstream response (headers and body). It's a Kong PDK limitation. In the event both plugins are enabled simultaneously, an error message is sent to the Consumer. To avoid this limitation please:
+5) The `soap-xml-response-handling` and `Forward Proxy Advanced` plugins cannot be used simultaneously on the same service or route. It's related to the nature of `Forward Proxy Advanced` plugin that overwrites the normal behavior to send the upstream response (headers and body). It's a Kong PDK limitation. In the event both plugins are enabled simultaneously, an error message is sent to the Consumer. To avoid this limitation please:
     - Declare 2 Gateway services: 
       - 1 x GW svc with `soap-xml-response-handling`
       - 1 x GW svc with `forward-proxy`
     - Configure the GW svc (that handles `soap-xml-response-handling`) to execute a loopback call:
       - Host: `localhost:8000`
       - Path: URL of the route of GW svc that handles `forward-proxy`
-7) In the event the plugins change the HTTP status code (which was not initially `200 Ok`, but for example `502`) to a standard `500 Internal Server Error`, an unnecessary entry is created in the Kong logs. Don't take into account this message. For instance:
+6) In the event the plugins change the HTTP status code (which was not initially `200 Ok`, but for example `502`) to a standard `500 Internal Server Error`, an unnecessary entry is created in the Kong logs. Don't take into account this message. For instance:
     - `[error] attempt to set status 502 via ngx.exit after sending out the response status 500`
 
 <a id="Changelog"></a>
@@ -1733,3 +1604,10 @@ The Load testing benchmark is performed with K6. See [LOADTESTING.md](LOADTESTIN
     - Checking & preventing circular `<import>`s
     - Limiting the maximum recursive import depth
   - Validation of `SOAPAction` Http header: removed the inappropiated usage of `loadXMLwithRecursiveImport` (and replaced it by `xmlReadMemory`) for asynchronous download
+- v1.5.0:
+  - Bumped to Kong Gateway v3.16.0.0
+  - Bumped `saxon` Home Edition from v12.10.0 to v12.10.1
+  - Deprecated Sync/Async XSD external entity download:
+    - `ExternalEntityLoader_Timeout` and `ExternalEntityLoader_Async` are deprecated & removed
+    - `ExternalEntityLoader_CacheTTL` is renamed to `cacheTTL`
+  - Improved detection of error messages when multiple XSD files are present, some of which are correctly defined while others are not
