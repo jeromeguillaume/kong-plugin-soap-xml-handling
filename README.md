@@ -24,7 +24,7 @@ The plugins handle the SOAP/XML **Request** and/or the SOAP/XML **Response** in 
 Each handling is optional
 
 ![Alt text](https://raw.githubusercontent.com/jeromeguillaume/kong-plugin-soap-xml-handling/main/images/Pipeline-Kong-soap-xml-handling.jpeg?raw=true "Kong - SOAP/XML execution pipeline")
-![Alt text](https://raw.githubusercontent.com/jeromeguillaume/kong-plugin-soap-xml-handling/main/images/Kong-Manager.jpeg?raw=true "Kong - Manager")
+![Alt text](https://raw.githubusercontent.com/jeromeguillaume/kong-plugin-soap-xml-handling/main/images/Konnect-API-Manager.jpeg?raw=true "Kong - Manager")
 
 ---
 
@@ -112,12 +112,11 @@ The XML definitions (for `WSDL/XSD VALIDATION` and `XSLT TRANSFORMATION`) can be
 Example for `config.xsdApiSchema`:
   - File WSDL definition: `/usr/local/apiclient.wsdl`
     - The file name must not include space or tabulation
+    - The user is in charge of putting the XML definition files on the Kong Gateway file system
   - Raw WSDL definition: `<wsdl:definitions> ... </wsdl:definitions>`
 
-The user is in charge of putting the XML definition files on the Kong Gateway file system.
-
 ### WSDL and XSD Import / External entities
-WSDL and XSD definitions can import other schemas by using `<import>` tag and `location` (WSDL) / `schemaLocation` (XSD) attribute:
+WSDL and XSD definitions can import other schemas by using `<import>` tag and `location` (WSDL) & `schemaLocation` (XSD) attributes:
   - WSDL:
     - Example: `<wsdl:import location="calculator_BIND.wsdl" namespace="http://tempuri.org/bind"/>`
     - In the event the `schemaLocation` attribute is not defined in the `<import>` tag, the `wsdlApiSchemaForceSchemaLocation` can be enabled to automatically add the `schemaLocation` in <import> tag
@@ -128,19 +127,20 @@ WSDL and XSD definitions can import other schemas by using `<import>` tag and `l
     - The XSD schema import is natively delivered by the `libxml2` - External entities
 
 The import is processed in this way:
-  1) Read the WSDL/XSD definition from the Kong Gateway file system (related to the `config.filePathPrefix`)
+  - Read the WSDL/XSD definition from the Kong Gateway file system (related to the `config.filePathPrefix`)
     - An absolute path can be used (like: `/usr/local/apiclient.wsdl`) and `config.filePathPrefix` is ignored
+
     - A relative path can be used (like: `../../apiclient.wsdl`) related to the `config.filePathPrefix`
     - The file name must not include space or tabulation
-  2) Get the WSDL/XSD raw content from the plugin configuration (defined in `config.xsdSoapSchemaInclude` or `config.xsdSoap12SchemaInclude` or `config.xsdApiSchemaInclude`)
-    - `config.*SchemaInclude` can import a file definition
-  3) There is no support for dynamic http(s) download
+  - Get the WSDL/XSD raw content from the plugin configuration (defined in `config.xsdSoapSchemaInclude` or `config.xsdSoap12SchemaInclude` or `config.xsdApiSchemaInclude`)
+    - `config.*SchemaInclude` can reference a file definition
+  - There is no support for dynamic http(s) download
 
 ### Caching
 - The plugins compile/parse the `WSDL`/`SOAPAction`/`XSD`/`XSLT` (`customFaultXslt` included) definitions and keep them in a `kong_db_cache` memory cache for improving performance:
   - When the TTL is reached, the plugins compile/parse the definitions once more
   - When the plugin configuration is changed, all the caches are invalidated and the plugins compile/parse the definitions once more (even if there is a change in only one plugin)
-- In the event of a compilation error (for instance due to an incorrect definition, e.g. missing a leading "<") the error message is kept in the cache without re-comppile the definition
+- In the event of a compilation error (for instance due to an incorrect definition, e.g. missing a leading "<") the error message is kept in the cache without re-compile the definition
 
 ### Error management
 In case of misconfiguration or error from the Backend Service, the Plugins send to the Consumer a SOAP Fault (`HTTP 500 Internal Server Error`). The SOAP Version is first detected by analyzing the `Content-Type` request header, then potentially changed when SOAP envelope is parsed. The SOAP Fault follows the W3C specification:
@@ -1414,20 +1414,19 @@ The Load testing benchmark is performed with K6. See [LOADTESTING.md](LOADTESTIN
 - No HTTP/2 restriction for Kong Gateway version v3.9 or higher
 2) The `WSDL VALIDATION` has following limitations:
 - The validation is provided by `libxml2` library that supports XML and XSD but it doesn't natively support WSDL. So, some specific WSDL elements are not supported by the plugin. For instance the [`include`](https://www.w3.org/TR/2007/REC-wsdl20-20070626/#includes) WSDL 2.0 element (offering a way to modularize the WSDL 2.0 description) is not supported
-3) The `WSDL/XSD VALIDATION` has following limitation:
-- If the WSDL/XSD schema imports an XSD from external entity, it uses a callback function (i.e. `libxml2ex.xmlMyExternalEntityLoader` called by `libxml2`). It can't be automatically downloaded with the non-blocking `resty.http` because `xmlMyExternalEntityLoader` is a non-yield function raising this conflict: `libxml2`: `attempt to yield across C-call boundary`. Consequently the XSD content must be declared in the plugin configuration as explained in the Recommendation topic.
-4) `XSLT TRANSFORMATION` can be simultaneously applied for SOAP 1.1 or SOAP 1.2 if there is no specific reference to the `<soap:Envelope>` and `<soap:Body>` (or `<soap12:Envelope>` and `<soap12:Body>`). In the event those tags are used, please create one Kong route per SOAP version
-5) `XSLT TRANSFORMATION` only for `saxon` library: when two (or more) `configure` phases are triggered (due to a plugin configuration change), an error message could be sent to the Client (`Invalid Pointers Cache Table`) for pending request(s). **It only concerns plugins, configured with XSLT saxon, that have been deleted**. It's related to the XSLT definitions (that are compiled/parsed and kept in memory) that are freed at the 2nd `configure` phase. It is recommended to:
+- If the WSDL/XSD schema imports an XSD from external entity (i.e. `http(s)://` URL), it uses a callback function (i.e. `xmlExternalEntityLoader` called by `libxml2`). The URL content can't be automatically downloaded with the non-blocking `resty.http`; indeed `xmlExternalEntityLoader` is a non-yield function raising this conflict: `libxml2`: `attempt to yield across C-call boundary`. Consequently the XSD content must be declared in the plugin configuration as explained in the Recommendation topic.
+3) `XSLT TRANSFORMATION` can be simultaneously applied for SOAP 1.1 or SOAP 1.2 if there is no specific reference to the `<soap:Envelope>` and `<soap:Body>` (or `<soap12:Envelope>` and `<soap12:Body>`). In the event those tags are used, please create one Kong route per SOAP version
+4) `XSLT TRANSFORMATION` only for `saxon` library: when two (or more) `configure` phases are triggered (due to a plugin configuration change), an error message could be sent to the Client (`Invalid Pointers Cache Table`) for pending request(s). **It only concerns plugins, configured with XSLT saxon, that have been deleted**. It's related to the XSLT definitions (that are compiled/parsed and kept in memory) that are freed at the 2nd `configure` phase. It is recommended to:
     - Have at least one SOAP/XML plugin for freeing the memory at the 2nd `configure` phase
     - Not change the plugin configuration too frequently. In other words, and to avoid error, the 2nd `configure` phase should occur after the end of the maximum timeout of the GW service using the removed `soap-xml-handling` plugin
-6) The `soap-xml-response-handling` and `Forward Proxy Advanced` plugins cannot be used simultaneously on the same service or route. It's related to the nature of `Forward Proxy Advanced` plugin that overwrites the normal behavior to send the upstream response (headers and body). It's a Kong PDK limitation. In the event both plugins are enabled simultaneously, an error message is sent to the Consumer. To avoid this limitation please:
+5) The `soap-xml-response-handling` and `Forward Proxy Advanced` plugins cannot be used simultaneously on the same service or route. It's related to the nature of `Forward Proxy Advanced` plugin that overwrites the normal behavior to send the upstream response (headers and body). It's a Kong PDK limitation. In the event both plugins are enabled simultaneously, an error message is sent to the Consumer. To avoid this limitation please:
     - Declare 2 Gateway services: 
       - 1 x GW svc with `soap-xml-response-handling`
       - 1 x GW svc with `forward-proxy`
     - Configure the GW svc (that handles `soap-xml-response-handling`) to execute a loopback call:
       - Host: `localhost:8000`
       - Path: URL of the route of GW svc that handles `forward-proxy`
-7) In the event the plugins change the HTTP status code (which was not initially `200 Ok`, but for example `502`) to a standard `500 Internal Server Error`, an unnecessary entry is created in the Kong logs. Don't take into account this message. For instance:
+6) In the event the plugins change the HTTP status code (which was not initially `200 Ok`, but for example `502`) to a standard `500 Internal Server Error`, an unnecessary entry is created in the Kong logs. Don't take into account this message. For instance:
     - `[error] attempt to set status 502 via ngx.exit after sending out the response status 500`
 
 <a id="Changelog"></a>

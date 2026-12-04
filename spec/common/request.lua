@@ -915,29 +915,6 @@ request_common.calculatorWSDL_one_import_for_req_res_ok = [[
 </wsdl:definitions>
 ]]
 
-request_common.calculatorWSDL_req_only_with_async_download_Ok = [[
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
-                  xmlns:tns="http://tempuri.org/"
-                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
-                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-                  name="tempuri.org"
-                  targetNamespace="http://tempuri.org/">
-  <wsdl:documentation>tempuri.org - Add and Subtract calculation
-  </wsdl:documentation>
-  <wsdl:types>
-    <!-- XSD schema for the Request -->
-      <xsd:schema
-        xmlns:tns="http://schemas.xmlsoap.org/soap/envelope/"
-        targetNamespace="http://schemas.xmlsoap.org/soap/envelope/"
-        attributeFormDefault="qualified"
-        elementFormDefault="qualified">
-      <xsd:import namespace="http://tempuri.org/" schemaLocation="http://localhost:9000/tempuri.org.request.xsd"/>
-    </xsd:schema>
-  </wsdl:types>
-</wsdl:definitions>
-]]
-
 request_common.calculatorWSDL_req_res_multiple_imports_Ok = [[
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
