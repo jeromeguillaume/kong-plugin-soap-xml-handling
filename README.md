@@ -129,7 +129,6 @@ WSDL and XSD definitions can import other schemas by using `<import>` tag and `l
 The import is processed in this way:
   - Read the WSDL/XSD definition from the Kong Gateway file system (related to the `config.filePathPrefix`)
     - An absolute path can be used (like: `/usr/local/apiclient.wsdl`) and `config.filePathPrefix` is ignored
-
     - A relative path can be used (like: `../../apiclient.wsdl`) related to the `config.filePathPrefix`
     - The file name must not include space or tabulation
   - Get the WSDL/XSD raw content from the plugin configuration (defined in `config.xsdSoapSchemaInclude` or `config.xsdSoap12SchemaInclude` or `config.xsdApiSchemaInclude`)
